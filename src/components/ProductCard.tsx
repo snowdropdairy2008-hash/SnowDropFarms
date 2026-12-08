@@ -58,13 +58,19 @@ export function ProductCard({ product }: ProductCardProps) {
         {/* Clickable Visual Header */}
         <Link
           href={productHref}
-          className="relative flex items-center justify-center rounded-2xl bg-cream/75 py-5"
+          className={`relative flex aspect-square w-full items-center justify-center overflow-hidden rounded-2xl ${
+            product.imageUrl ? "bg-cream/40" : "bg-cream/75 p-6"
+          }`}
         >
           <ProductIllustration
             type={product.illustrationType}
             imageUrl={product.imageUrl}
             alt={product.name}
-            className="h-32 w-32 transition-transform duration-300 group-hover:scale-105"
+            className={
+              product.imageUrl
+                ? "h-full w-full transition-transform duration-300 group-hover:scale-105"
+                : "h-36 w-36 transition-transform duration-300 group-hover:scale-105"
+            }
           />
 
           <span className="absolute left-3 top-3 rounded-full bg-white/95 px-2.5 py-1 text-[11px] font-semibold text-farm-dark shadow-xs">

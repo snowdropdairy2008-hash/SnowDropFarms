@@ -177,12 +177,20 @@ function ProductDetailContent() {
           <div className="grid gap-8 rounded-3xl border border-farm/15 bg-white p-5 shadow-sm sm:p-8 lg:grid-cols-12 lg:gap-10">
             {/* Left Image / Illustration + Purity Notes */}
             <div className="lg:col-span-5">
-              <div className="relative flex items-center justify-center rounded-3xl bg-cream/80 px-6 py-10 sm:py-12">
+              <div
+                className={`relative flex aspect-square w-full items-center justify-center overflow-hidden rounded-3xl ${
+                  product.imageUrl ? "bg-cream/40" : "bg-cream/80 p-8"
+                }`}
+              >
                 <ProductIllustration
                   type={product.illustrationType}
                   imageUrl={product.imageUrl}
                   alt={product.name}
-                  className="h-52 w-52 sm:h-64 sm:w-64"
+                  className={
+                    product.imageUrl
+                      ? "h-full w-full"
+                      : "h-52 w-52 sm:h-64 sm:w-64"
+                  }
                 />
                 {product.badge && (
                   <span className="absolute left-4 top-4 inline-flex items-center gap-1 rounded-full bg-ghee-soft px-3 py-1 text-xs font-bold text-amber-800">
@@ -393,12 +401,12 @@ function ProductDetailContent() {
                   href={`/products/${encodeURIComponent(item.id)}`}
                   className="group flex items-center gap-4 rounded-2xl border border-stone-200 bg-white p-4 shadow-2xs transition hover:-translate-y-0.5 hover:border-farm/35 hover:shadow-md"
                 >
-                  <div className="flex h-18 w-18 shrink-0 items-center justify-center rounded-xl bg-cream/75">
+                  <div className="flex h-18 w-18 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-cream/75">
                     <ProductIllustration
                       type={item.illustrationType}
                       imageUrl={item.imageUrl}
                       alt={item.name}
-                      className="h-14 w-14"
+                      className={item.imageUrl ? "h-full w-full" : "h-14 w-14"}
                     />
                   </div>
                   <div className="min-w-0 flex-1">

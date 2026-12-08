@@ -105,12 +105,16 @@ function ProductImageControl({
   return (
     <div className="rounded-2xl border border-farm/15 bg-background/80 p-3">
       <div className="flex flex-wrap items-center gap-3">
-        <div className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-stone-200 bg-cream/80 p-1">
+        <div
+          className={`flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-stone-200 bg-cream/80 ${
+            imageUrl ? "p-0" : "p-1"
+          }`}
+        >
           <ProductIllustration
             type={fallbackIllustration}
             imageUrl={imageUrl}
             alt={productName || "Product preview"}
-            className="h-14 w-14"
+            className={imageUrl ? "h-full w-full" : "h-14 w-14"}
           />
         </div>
 

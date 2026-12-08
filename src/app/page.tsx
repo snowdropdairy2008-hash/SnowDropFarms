@@ -307,12 +307,20 @@ export default function HomePage() {
                   href={`/products/${encodeURIComponent(product.id)}`}
                   className="group flex h-full w-full flex-col items-start rounded-3xl border border-stone-200/80 bg-white p-5 text-left shadow-2xs transition hover:-translate-y-0.5 hover:border-farm/35 hover:shadow-lg hover:shadow-farm/10"
                 >
-                <div className="flex w-full items-center justify-center rounded-2xl bg-cream/75 py-5">
+                <div
+                  className={`flex aspect-square w-full items-center justify-center overflow-hidden rounded-2xl ${
+                    product.imageUrl ? "bg-cream/40" : "bg-cream/75 p-5"
+                  }`}
+                >
                   <ProductIllustration
                     type={product.illustrationType}
                     imageUrl={product.imageUrl}
                     alt={product.name}
-                    className="h-28 w-28 transition-transform duration-300 group-hover:scale-105"
+                    className={
+                      product.imageUrl
+                        ? "h-full w-full transition-transform duration-300 group-hover:scale-105"
+                        : "h-28 w-28 transition-transform duration-300 group-hover:scale-105"
+                    }
                   />
                 </div>
 

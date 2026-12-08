@@ -20,7 +20,7 @@ export function ProductIllustration({
       <img
         src={imageUrl}
         alt={alt}
-        className={`${className} rounded-2xl object-contain`}
+        className={`${className} rounded-2xl object-cover`}
       />
     );
   }

@@ -398,12 +398,16 @@ export default function SelectionPage() {
                           key={item.key}
                           className="flex flex-col gap-4 rounded-3xl border border-stone-200 bg-white p-4 shadow-2xs sm:flex-row sm:items-center"
                         >
-                          <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl bg-cream/75">
+                          <div className="flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-cream/75">
                             <ProductIllustration
                               type={item.illustrationType}
                               imageUrl={resolveProductImageUrl(item)}
                               alt={item.productName}
-                              className="h-16 w-16"
+                              className={
+                                resolveProductImageUrl(item)
+                                  ? "h-full w-full"
+                                  : "h-16 w-16"
+                              }
                             />
                           </div>
 
@@ -761,12 +765,16 @@ export default function SelectionPage() {
                           key={`${order.id}-${item.key}`}
                           className="flex items-center gap-3 rounded-2xl border border-stone-100 bg-background p-3"
                         >
-                          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-cream/80">
+                          <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-cream/80">
                             <ProductIllustration
                               type={item.illustrationType}
                               imageUrl={resolveProductImageUrl(item)}
                               alt={item.productName}
-                              className="h-10 w-10"
+                              className={
+                                resolveProductImageUrl(item)
+                                  ? "h-full w-full"
+                                  : "h-10 w-10"
+                              }
                             />
                           </div>
                           <div className="min-w-0 flex-1">

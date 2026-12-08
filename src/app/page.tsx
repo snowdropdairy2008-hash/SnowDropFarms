@@ -1,0 +1,351 @@
+"use client";
+
+import React, { useEffect, useMemo, useState } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import {
+  ArrowRight,
+  Droplets,
+  MapPin,
+  MessageCircle,
+  ShieldCheck,
+  Snowflake,
+  Sunrise,
+} from "lucide-react";
+import { DairyProduct, HomeBannerItem } from "@/data/dairyConfig";
+import { usePincodeCart } from "@/context/PincodeCartContext";
+import { ProductIllustration } from "@/components/ProductIllustration";
+import { ProductDetailsModal } from "@/components/ProductDetailsModal";
+import { Reveal } from "@/components/Reveal";
+
+function HeroBannerCarousel({
+  banners,
+  verifiedLocation,
+  onOpenPincode,
+}: {
+  banners: HomeBannerItem[];
+  verifiedLocation: { areaName: string; pincode: string } | null;
+  onOpenPincode: () => void;
+}) {
+  const [slideIdx, setSlideIdx] = useState(0);
+  const [paused, setPaused] = useState(false);
+
+  const safeIdx = slideIdx < banners.length ? slideIdx : 0;
+
+  useEffect(() => {
+    if (banners.length <= 1 || paused) return;
+    const timer = setInterval(() => {
+      setSlideIdx((prev) => (prev + 1) % banners.length);
+    }, 5000);
+    return () => clearInterval(timer);
+  }, [banners.length, paused]);
+
+  const current = banners[safeIdx];
+  if (!current) return null;
+
+  return (
+    <div
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      className="relative"
+    >
+      {current.type === "text" ? (
+        <div className="grid items-center gap-10 lg:grid-cols-12">
+          <div className="lg:col-span-7">
+            <div className="inline-flex items-center gap-2 rounded-full border border-farm/20 bg-white px-3.5 py-1.5 text-xs font-bold text-farm-dark shadow-2xs">
+              <Droplets className="h-3.5 w-3.5 text-farm" />
+              <span>{current.badgeText}</span>
+            </div>
+
+            <h1 className="mt-4 font-serif text-3xl font-medium leading-[1.12] tracking-tight text-foreground sm:text-4xl lg:text-[2.85rem]">
+              {current.headline}{" "}
+              <span className="italic text-farm">
+                {current.highlightedHeadline}
+              </span>
+            </h1>
+
+            <p className="mt-3.5 max-w-xl text-sm leading-relaxed text-slate-muted sm:text-[15px]">
+              {current.subtitle}
+            </p>
+
+            <div className="mt-7 flex flex-wrap items-center gap-3">
+              <Link
+                href="/products"
+                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-2xl bg-farm px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-farm/20 transition hover:bg-farm-dark"
+              >
+                {current.ctaText}
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+
+              <button
+                type="button"
+                onClick={onOpenPincode}
+                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-2xl border border-farm/25 bg-white px-5 py-3 text-sm font-semibold text-farm-dark shadow-2xs transition hover:bg-farm-soft"
+              >
+                <MapPin className="h-4 w-4 text-farm" />
+                {verifiedLocation
+                  ? `${verifiedLocation.areaName} (${verifiedLocation.pincode})`
+                  : "Check Delivery Pincode"}
+              </button>
+            </div>
+          </div>
+
+          <div className="flex justify-center lg:col-span-5 lg:justify-end">
+            <div className="flex w-full max-w-sm flex-col items-center rounded-3xl border border-farm/15 bg-white p-8 text-center shadow-xl shadow-farm/10">
+              <div className="relative h-56 w-64 sm:h-60 sm:w-68">
+                <Image
+                  src="/brand-logo.png"
+                  alt="Snow Drop Farms Logo"
+                  fill
+                  sizes="272px"
+                  unoptimized
+                  className="object-contain"
+                  priority
+                />
+              </div>
+              <p className="mt-3 font-serif text-xl font-semibold text-farm-dark">
+                Snow Drop Farms
+              </p>
+              <p className="mt-1 text-xs font-medium text-slate-muted">
+                Pure • Unprocessed • Farm-Fresh Daily
+              </p>
+            </div>
+          </div>
+        </div>
+      ) : (
+        <div className="overflow-hidden rounded-3xl border border-farm/15 bg-white shadow-xl shadow-farm/10">
+          {current.linkHref ? (
+            <Link href={current.linkHref} className="block">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={current.imageUrl}
+                alt={current.altText || "Snow Drop Farms Banner"}
+                className="h-[240px] w-full object-cover sm:h-[360px] lg:h-[430px]"
+              />
+            </Link>
+          ) : (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={current.imageUrl}
+              alt={current.altText || "Snow Drop Farms Banner"}
+              className="h-[240px] w-full object-cover sm:h-[360px] lg:h-[430px]"
+            />
+          )}
+        </div>
+      )}
+
+      {/* Carousel Dots when > 1 Banner */}
+      {banners.length > 1 && (
+        <div className="mt-6 flex items-center justify-center gap-2">
+          {banners.map((b, i) => (
+            <button
+              key={b.id}
+              type="button"
+              aria-label={`Show banner ${i + 1}`}
+              onClick={() => setSlideIdx(i)}
+              className={`h-2.5 rounded-full transition-all ${
+                i === safeIdx
+                  ? "w-7 bg-farm"
+                  : "w-2.5 bg-farm/25 hover:bg-farm/50"
+              }`}
+            />
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+export default function HomePage() {
+  const { isHydrated, store, verifiedLocation, openPincodePopup } =
+    usePincodeCart();
+  const [activeProduct, setActiveProduct] = useState<DairyProduct | null>(null);
+
+  // Pick a clean 4-product glimpse (1 representative per category where available)
+  const featuredProducts = useMemo(() => {
+    const seenCategories = new Set<string>();
+    const picks: DairyProduct[] = [];
+    for (const prod of store.products) {
+      if (!seenCategories.has(prod.category)) {
+        seenCategories.add(prod.category);
+        picks.push(prod);
+      }
+      if (picks.length === 4) break;
+    }
+    if (picks.length < 4) {
+      for (const prod of store.products) {
+        if (!picks.some((p) => p.id === prod.id)) {
+          picks.push(prod);
+        }
+        if (picks.length === 4) break;
+      }
+    }
+    return picks;
+  }, [store.products]);
+
+  return (
+    <div className="pb-16">
+      {/* 1. Home Hero Banner Carousel (Text & Image Banners Rotate Independently) */}
+      <section className="bg-pasture-hero border-b border-farm/10">
+        <Reveal className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+          <HeroBannerCarousel
+            banners={store.banners}
+            verifiedLocation={verifiedLocation}
+            onOpenPincode={openPincodePopup}
+          />
+        </Reveal>
+      </section>
+
+      {/* 2. Concise Glimpse of Our Dairy Farm (Links to /about) */}
+      <section className="mx-auto max-w-7xl px-4 pt-12 sm:px-6 lg:px-8">
+        <Reveal>
+          <div className="flex flex-col items-start justify-between gap-6 rounded-3xl border border-farm/15 bg-cream/65 p-6 sm:p-8 lg:flex-row lg:items-center">
+          <div className="max-w-xl">
+            <p className="text-xs font-bold uppercase tracking-wider text-farm">
+              Our Farm Promise
+            </p>
+            <h2 className="mt-1 font-serif text-2xl font-medium text-foreground sm:text-[1.85rem]">
+              From 4 AM Milking to <span className="italic text-farm">Your Doorstep</span>
+            </h2>
+            <p className="mt-2 text-sm leading-relaxed text-slate-muted">
+              Single-origin, hormone-free dairy chilled to 4°C and checked daily
+              for purity before morning dispatch.
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-3">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-2 text-xs font-semibold text-farm-dark shadow-2xs">
+              <Sunrise className="h-4 w-4 text-ghee" />4 AM Fresh Harvest
+            </span>
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-2 text-xs font-semibold text-farm-dark shadow-2xs">
+              <Snowflake className="h-4 w-4 text-farm" />
+              4°C Cold-Chain
+            </span>
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-2 text-xs font-semibold text-farm-dark shadow-2xs">
+              <ShieldCheck className="h-4 w-4 text-farm" />
+              100% Unadulterated
+            </span>
+            <Link
+              href="/about"
+              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full bg-farm px-4 py-2 text-xs font-bold text-white transition hover:bg-farm-dark"
+            >
+              About Our Farm
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
+          </div>
+        </Reveal>
+      </section>
+
+      {/* 3. Featured Products Glimpse (4 clean cards, full catalog on /products) */}
+      <section className="mx-auto max-w-7xl px-4 pt-14 sm:px-6 lg:px-8">
+        <Reveal className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-wider text-farm">
+              Morning Essentials
+            </p>
+            <h2 className="mt-1 font-serif text-2xl font-medium text-foreground sm:text-[1.85rem]">
+              A Glimpse of <span className="italic text-farm">Our Dairy</span>
+            </h2>
+          </div>
+
+          <Link
+            href="/products"
+            className="inline-flex items-center gap-1.5 text-sm font-bold text-farm hover:text-farm-dark hover:underline"
+          >
+            Browse All {isHydrated ? store.products.length : ""} Products &amp;
+            Measurements
+            <ArrowRight className="h-4 w-4" />
+          </Link>
+        </Reveal>
+
+        <div className="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {featuredProducts.map((product, idx) => {
+            const minPrice = Math.min(
+              ...product.packSizes.map((pk) => pk.price)
+            );
+            const firstPack = product.packSizes[0]?.label ?? "";
+            return (
+              <Reveal key={product.id} delay={idx * 80} className="h-full">
+                <button
+                  type="button"
+                  onClick={() => setActiveProduct(product)}
+                  className="group flex h-full w-full flex-col items-start rounded-3xl border border-stone-200/80 bg-white p-5 text-left shadow-2xs transition hover:-translate-y-0.5 hover:border-farm/35 hover:shadow-lg hover:shadow-farm/10"
+                >
+                <div className="flex w-full items-center justify-center rounded-2xl bg-cream/75 py-5">
+                  <ProductIllustration
+                    type={product.illustrationType}
+                    className="h-28 w-28 transition-transform duration-300 group-hover:scale-105"
+                  />
+                </div>
+
+                <span className="mt-4 rounded-full bg-farm-soft px-2.5 py-0.5 text-[11px] font-bold text-farm-dark">
+                  {product.category}
+                </span>
+
+                <h3 className="mt-2 font-serif text-xl font-semibold leading-snug text-foreground group-hover:text-farm">
+                  {product.name}
+                </h3>
+
+                <div className="mt-auto flex w-full items-center justify-between pt-3">
+                  <span className="text-sm font-extrabold text-farm">
+                    From ₹{minPrice}{" "}
+                    <span className="text-xs font-normal text-slate-muted">
+                      / {firstPack}
+                    </span>
+                  </span>
+                  <span className="text-xs font-semibold text-farm-light group-hover:underline">
+                    Details →
+                  </span>
+                </div>
+                </button>
+              </Reveal>
+            );
+          })}
+        </div>
+
+        <Reveal delay={120} className="mt-8 text-center">
+          <Link
+            href="/products"
+            className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-2xl bg-farm px-7 py-3 text-sm font-semibold text-white shadow-md shadow-farm/20 transition hover:bg-farm-dark"
+          >
+            Browse All Products &amp; Pricing
+            <ArrowRight className="h-4 w-4" />
+          </Link>
+        </Reveal>
+      </section>
+
+      {/* 4. Compact Contact Glimpse (Links to /contact) */}
+      <section className="mx-auto max-w-7xl px-4 pt-14 sm:px-6 lg:px-8">
+        <Reveal>
+          <div className="flex flex-col items-start justify-between gap-5 rounded-3xl border border-stone-200 bg-white p-6 shadow-xs sm:flex-row sm:items-center sm:p-8">
+          <div>
+            <h2 className="font-serif text-2xl font-medium text-foreground">
+              Want Daily Morning Delivery or{" "}
+              <span className="italic text-farm">Bulk Orders?</span>
+            </h2>
+            <p className="mt-1 text-sm text-slate-muted">
+              Share your address and product requirements directly via WhatsApp,
+              or view our Hyderabad hub map.
+            </p>
+          </div>
+          <Link
+            href="/contact"
+            className="inline-flex min-h-[46px] shrink-0 items-center gap-2 rounded-2xl border border-farm bg-farm-soft px-5 py-2.5 text-sm font-bold text-farm-dark transition hover:bg-farm hover:text-white"
+          >
+            <MessageCircle className="h-4 w-4" />
+            Contact Us &amp; Order
+          </Link>
+          </div>
+        </Reveal>
+      </section>
+
+      {/* Quick Product Details Modal when clicking a featured card */}
+      <ProductDetailsModal
+        key={activeProduct?.id ?? "none"}
+        product={activeProduct}
+        onClose={() => setActiveProduct(null)}
+      />
+    </div>
+  );
+}

@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+:root {
+  --background: #fafaf7;
+  --surface-cream: #f3efe6;
+  --foreground: #1f2937;
+  --muted: #4b5563;
+  --brand-green-dark: #145209;
+  --brand-green: #1b6b0d;
+  --brand-green-light: #2e8b14;
+  --brand-green-soft: #ebf5e6;
+  --brand-amber: #d97706;
+  --brand-amber-soft: #fef3c7;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-cream: var(--surface-cream);
+  --color-farm-dark: var(--brand-green-dark);
+  --color-farm: var(--brand-green);
+  --color-farm-light: var(--brand-green-light);
+  --color-farm-soft: var(--brand-green-soft);
+  --color-ghee: var(--brand-amber);
+  --color-ghee-soft: var(--brand-amber-soft);
+  --color-slate-muted: var(--muted);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-cormorant), ui-serif, Georgia, serif;
+  --font-brand: var(--font-playfair), ui-serif, Georgia, serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
+
+.font-serif {
+  font-family: var(--font-serif);
+  letter-spacing: -0.015em;
+}
+
+/* Subtle organic grain & pasture radial highlight */
+.bg-pasture-hero {
+  background-color: #fafaf7;
+  background-image:
+    radial-gradient(at 15% 15%, rgba(46, 139, 20, 0.07) 0px, transparent 50%),
+    radial-gradient(at 85% 20%, rgba(217, 119, 6, 0.06) 0px, transparent 45%),
+    radial-gradient(at 50% 90%, rgba(27, 107, 13, 0.05) 0px, transparent 55%);
+}

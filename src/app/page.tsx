@@ -313,6 +313,8 @@ export default function HomePage() {
                 <div className="flex w-full items-center justify-center rounded-2xl bg-cream/75 py-5">
                   <ProductIllustration
                     type={product.illustrationType}
+                    imageUrl={product.imageUrl}
+                    alt={product.name}
                     className="h-28 w-28 transition-transform duration-300 group-hover:scale-105"
                   />
                 </div>

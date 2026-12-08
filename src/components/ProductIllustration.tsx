@@ -3,13 +3,28 @@ import { IllustrationType } from "@/data/dairyConfig";
 
 interface ProductIllustrationProps {
   type: IllustrationType;
+  imageUrl?: string;
+  alt?: string;
   className?: string;
 }
 
 export function ProductIllustration({
   type,
+  imageUrl,
+  alt = "Dairy product",
   className = "h-36 w-36",
 }: ProductIllustrationProps) {
+  if (imageUrl) {
+    return (
+      // eslint-disable-next-line @next/next/no-img-element
+      <img
+        src={imageUrl}
+        alt={alt}
+        className={`${className} rounded-2xl object-contain`}
+      />
+    );
+  }
+
   switch (type) {
     case "a2-milk":
     case "buffalo-milk":

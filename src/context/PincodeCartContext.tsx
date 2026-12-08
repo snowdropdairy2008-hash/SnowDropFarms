@@ -35,6 +35,7 @@ export interface CartItem {
   quantity: number;
   frequency: DeliveryFrequency;
   illustrationType: IllustrationType;
+  imageUrl?: string;
 }
 
 export interface CustomerOrder {

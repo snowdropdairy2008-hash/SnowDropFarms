@@ -45,6 +45,7 @@ export function ProductCard({ product, onOpenDetails }: ProductCardProps) {
       quantity,
       frequency,
       illustrationType: product.illustrationType,
+      imageUrl: product.imageUrl,
     });
     setJustAdded(true);
     setTimeout(() => setJustAdded(false), 1600);
@@ -62,6 +63,8 @@ export function ProductCard({ product, onOpenDetails }: ProductCardProps) {
         >
           <ProductIllustration
             type={product.illustrationType}
+            imageUrl={product.imageUrl}
+            alt={product.name}
             className="h-32 w-32 transition-transform duration-300 group-hover:scale-105"
           />
 

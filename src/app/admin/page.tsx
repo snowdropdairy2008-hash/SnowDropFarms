@@ -27,6 +27,7 @@ import {
   ProductCategory,
 } from "@/data/dairyConfig";
 import { usePincodeCart } from "@/context/PincodeCartContext";
+import { ProductIllustration } from "@/components/ProductIllustration";
 import { Reveal } from "@/components/Reveal";
 
 const ADMIN_AUTH_KEY = "hdd_admin_authenticated_v1";
@@ -64,16 +65,104 @@ function setAuth(authenticated: boolean) {
 
 type AdminTab = "overview" | "products" | "pincodes" | "banner";
 
-const ILLUSTRATION_OPTIONS: { value: IllustrationType; label: string }[] = [
-  { value: "a2-milk", label: "A2 Milk Bottle (Amber Cap)" },
-  { value: "buffalo-milk", label: "Buffalo Milk Bottle (Dark Green)" },
-  { value: "toned-milk", label: "Toned Milk Bottle (Leaf Green)" },
-  { value: "clay-curd", label: "Terracotta Clay Curd Pot" },
-  { value: "buttermilk", label: "Spiced Buttermilk Glass" },
-  { value: "bilona-ghee", label: "Golden Bilona Ghee Jar" },
-  { value: "white-butter", label: "White Makkhan Ceramic Bowl" },
-  { value: "malai-paneer", label: "Malai Paneer on Banana Leaf" },
-];
+const CATEGORY_DEFAULT_ILLUSTRATION: Record<
+  Exclude<ProductCategory, "All">,
+  IllustrationType
+> = {
+  "Fresh Milk": "a2-milk",
+  "Curd & Buttermilk": "clay-curd",
+  "Ghee & Butter": "bilona-ghee",
+  Paneer: "malai-paneer",
+};
+
+function ProductImageControl({
+  imageUrl,
+  fallbackIllustration,
+  productName,
+  onChange,
+}: {
+  imageUrl?: string;
+  fallbackIllustration: IllustrationType;
+  productName: string;
+  onChange: (nextUrl: string | undefined) => void;
+}) {
+  const [uploadError, setUploadError] = useState("");
+  const isDataUrl = Boolean(imageUrl?.startsWith("data:"));
+
+  const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setUploadError("");
+    try {
+      const compressed = await resizeImageFileToDataUrl(file, 800);
+      onChange(compressed);
+    } catch {
+      setUploadError("Could not process the selected image file.");
+    }
+    e.target.value = "";
+  };
+
+  return (
+    <div className="rounded-2xl border border-farm/15 bg-background/80 p-3">
+      <div className="flex flex-wrap items-center gap-3">
+        <div className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-stone-200 bg-cream/80 p-1">
+          <ProductIllustration
+            type={fallbackIllustration}
+            imageUrl={imageUrl}
+            alt={productName || "Product preview"}
+            className="h-14 w-14"
+          />
+        </div>
+
+        <div className="min-w-0 flex-1 space-y-2">
+          <div className="flex flex-wrap items-center gap-2">
+            <label className="inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-xl bg-farm px-3 py-1.5 text-xs font-bold text-white shadow-2xs transition hover:bg-farm-dark">
+              <Upload className="h-3.5 w-3.5" />
+              <span>{imageUrl ? "Replace Image" : "Upload from Device"}</span>
+              <input
+                type="file"
+                accept="image/*"
+                onChange={handleFileChange}
+                className="hidden"
+              />
+            </label>
+
+            {imageUrl && (
+              <button
+                type="button"
+                onClick={() => onChange(undefined)}
+                className="inline-flex min-h-[36px] items-center gap-1 rounded-xl border border-red-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-red-600 transition hover:bg-red-50"
+              >
+                <Trash2 className="h-3.5 w-3.5" />
+                Remove
+              </button>
+            )}
+          </div>
+
+          {isDataUrl ? (
+            <p className="text-[11px] font-semibold text-farm-dark">
+              Uploaded custom image from device
+            </p>
+          ) : (
+            <input
+              type="text"
+              placeholder="Or paste image URL (https://...)"
+              value={imageUrl ?? ""}
+              onChange={(e) => onChange(e.target.value || undefined)}
+              className="min-h-[36px] w-full rounded-xl border border-stone-200 bg-white px-3 text-xs focus:border-farm focus:outline-none"
+            />
+          )}
+
+          {uploadError && (
+            <p className="text-[11px] font-medium text-red-600">
+              {uploadError}
+            </p>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
 
 function ProductEditorCard({
   product,
@@ -216,6 +305,22 @@ function ProductEditorCard({
 
         <div className="sm:col-span-2">
           <label className="block text-[11px] font-bold uppercase text-slate-muted">
+            Product Image
+          </label>
+          <div className="mt-1">
+            <ProductImageControl
+              imageUrl={draft.imageUrl}
+              fallbackIllustration={draft.illustrationType}
+              productName={draft.name}
+              onChange={(nextUrl) =>
+                setDraft({ ...draft, imageUrl: nextUrl })
+              }
+            />
+          </div>
+        </div>
+
+        <div className="sm:col-span-2">
+          <label className="block text-[11px] font-bold uppercase text-slate-muted">
             Description
           </label>
           <textarea
@@ -290,7 +395,10 @@ function ProductEditorCard({
   );
 }
 
-function resizeImageFileToDataUrl(file: File): Promise<string> {
+function resizeImageFileToDataUrl(
+  file: File,
+  maxW = 1400
+): Promise<string> {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
     reader.onerror = () => reject(new Error("Failed to read file"));
@@ -298,7 +406,6 @@ function resizeImageFileToDataUrl(file: File): Promise<string> {
       const img = new window.Image();
       img.onerror = () => reject(new Error("Invalid image"));
       img.onload = () => {
-        const maxW = 1400;
         const scale = img.width > maxW ? maxW / img.width : 1;
         const width = Math.round(img.width * scale);
         const height = Math.round(img.height * scale);
@@ -756,8 +863,9 @@ export default function AdminPage() {
   const [newProdDesc, setNewProdDesc] = useState("");
   const [newProdPackLabel, setNewProdPackLabel] = useState("500 ml");
   const [newProdPackPrice, setNewProdPackPrice] = useState(60);
-  const [newProdIllustration, setNewProdIllustration] =
-    useState<IllustrationType>("a2-milk");
+  const [newProdImageUrl, setNewProdImageUrl] = useState<string | undefined>(
+    undefined
+  );
 
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
@@ -799,7 +907,8 @@ export default function AdminPage() {
         newProdDesc.trim() ||
         "Pure, unadulterated dairy delivered chilled from our farm.",
       highlights: ["100% Pure", "Chilled at 4°C", "Farm Direct"],
-      illustrationType: newProdIllustration,
+      imageUrl: newProdImageUrl?.trim() || undefined,
+      illustrationType: CATEGORY_DEFAULT_ILLUSTRATION[newProdCategory],
       packSizes: [
         {
           label: newProdPackLabel.trim() || "500 ml",
@@ -810,6 +919,7 @@ export default function AdminPage() {
     setNewProdName("");
     setNewProdTagline("");
     setNewProdDesc("");
+    setNewProdImageUrl(undefined);
     setShowAddProduct(false);
   };
 
@@ -1144,14 +1254,14 @@ export default function AdminPage() {
               <h3 className="font-serif text-xl font-bold text-farm-dark">
                 Create New Dairy Product
               </h3>
-              <div className="mt-4 grid gap-3 sm:grid-cols-3">
+              <div className="mt-4 grid gap-3 sm:grid-cols-6">
                 <input
                   type="text"
                   required
                   placeholder="Product Name (e.g. Organic Lassi)"
                   value={newProdName}
                   onChange={(e) => setNewProdName(e.target.value)}
-                  className="min-h-[42px] rounded-xl border border-stone-200 bg-white px-3 text-sm"
+                  className="min-h-[42px] rounded-xl border border-stone-200 bg-white px-3 text-sm sm:col-span-2"
                 />
                 <select
                   value={newProdCategory}
@@ -1160,24 +1270,11 @@ export default function AdminPage() {
                       e.target.value as Exclude<ProductCategory, "All">
                     )
                   }
-                  className="min-h-[42px] rounded-xl border border-stone-200 bg-white px-3 text-sm"
+                  className="min-h-[42px] rounded-xl border border-stone-200 bg-white px-3 text-sm sm:col-span-2"
                 >
                   {PRODUCT_CATEGORIES.filter((c) => c !== "All").map((cat) => (
                     <option key={cat} value={cat}>
                       {cat}
-                    </option>
-                  ))}
-                </select>
-                <select
-                  value={newProdIllustration}
-                  onChange={(e) =>
-                    setNewProdIllustration(e.target.value as IllustrationType)
-                  }
-                  className="min-h-[42px] rounded-xl border border-stone-200 bg-white px-3 text-sm"
-                >
-                  {ILLUSTRATION_OPTIONS.map((opt) => (
-                    <option key={opt.value} value={opt.value}>
-                      {opt.label}
                     </option>
                   ))}
                 </select>
@@ -1186,14 +1283,14 @@ export default function AdminPage() {
                   placeholder="Tagline"
                   value={newProdTagline}
                   onChange={(e) => setNewProdTagline(e.target.value)}
-                  className="min-h-[42px] rounded-xl border border-stone-200 bg-white px-3 text-sm"
+                  className="min-h-[42px] rounded-xl border border-stone-200 bg-white px-3 text-sm sm:col-span-2"
                 />
                 <input
                   type="text"
                   placeholder="Initial Measurement (e.g. 500 ml)"
                   value={newProdPackLabel}
                   onChange={(e) => setNewProdPackLabel(e.target.value)}
-                  className="min-h-[42px] rounded-xl border border-stone-200 bg-white px-3 text-sm"
+                  className="min-h-[42px] rounded-xl border border-stone-200 bg-white px-3 text-sm sm:col-span-3"
                 />
                 <input
                   type="number"
@@ -1203,14 +1300,27 @@ export default function AdminPage() {
                   onChange={(e) =>
                     setNewProdPackPrice(Number(e.target.value) || 0)
                   }
-                  className="min-h-[42px] rounded-xl border border-stone-200 bg-white px-3 text-sm"
+                  className="min-h-[42px] rounded-xl border border-stone-200 bg-white px-3 text-sm sm:col-span-3"
                 />
+                <div className="sm:col-span-6">
+                  <label className="mb-1 block text-xs font-bold uppercase text-farm-dark">
+                    Product Image (Upload from Device or Paste URL)
+                  </label>
+                  <ProductImageControl
+                    imageUrl={newProdImageUrl}
+                    fallbackIllustration={
+                      CATEGORY_DEFAULT_ILLUSTRATION[newProdCategory]
+                    }
+                    productName={newProdName}
+                    onChange={setNewProdImageUrl}
+                  />
+                </div>
                 <textarea
                   rows={2}
                   placeholder="Short description..."
                   value={newProdDesc}
                   onChange={(e) => setNewProdDesc(e.target.value)}
-                  className="rounded-xl border border-stone-200 bg-white px-3 py-2 text-sm sm:col-span-3"
+                  className="rounded-xl border border-stone-200 bg-white px-3 py-2 text-sm sm:col-span-6"
                 />
               </div>
               <button

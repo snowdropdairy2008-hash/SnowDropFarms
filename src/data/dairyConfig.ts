@@ -107,6 +107,7 @@ export interface DairyProduct {
   description: string;
   highlights: string[];
   badge?: string;
+  imageUrl?: string;
   illustrationType: IllustrationType;
   packSizes: PackSizeOption[];
   nutritionNote?: string;

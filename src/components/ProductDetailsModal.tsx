@@ -57,6 +57,7 @@ export function ProductDetailsModal({
       quantity,
       frequency,
       illustrationType: product.illustrationType,
+      imageUrl: product.imageUrl,
     });
     setJustAdded(true);
     setTimeout(() => setJustAdded(false), 1600);
@@ -85,6 +86,8 @@ export function ProductDetailsModal({
             <div className="relative flex items-center justify-center rounded-2xl bg-cream/80 py-5 sm:py-8">
               <ProductIllustration
                 type={product.illustrationType}
+                imageUrl={product.imageUrl}
+                alt={product.name}
                 className="h-32 w-32 sm:h-40 sm:w-40"
               />
               {product.badge && (

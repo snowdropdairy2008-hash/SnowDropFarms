@@ -30,6 +30,7 @@ type SelectionTab = "selection" | "orders";
 export default function SelectionPage() {
   const {
     isHydrated,
+    store,
     verifiedLocation,
     cart,
     orders,
@@ -44,6 +45,13 @@ export default function SelectionPage() {
     reorderItems,
     recordContactSubmission,
   } = usePincodeCart();
+
+  const resolveProductImageUrl = (item: {
+    productId: string;
+    imageUrl?: string;
+  }) =>
+    item.imageUrl ||
+    store.products.find((p) => p.id === item.productId)?.imageUrl;
 
   const [activeTab, setActiveTab] = useState<SelectionTab>("selection");
   const [reorderBanner, setReorderBanner] = useState<string | null>(null);
@@ -393,6 +401,8 @@ export default function SelectionPage() {
                           <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl bg-cream/75">
                             <ProductIllustration
                               type={item.illustrationType}
+                              imageUrl={resolveProductImageUrl(item)}
+                              alt={item.productName}
                               className="h-16 w-16"
                             />
                           </div>
@@ -754,6 +764,8 @@ export default function SelectionPage() {
                           <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-cream/80">
                             <ProductIllustration
                               type={item.illustrationType}
+                              imageUrl={resolveProductImageUrl(item)}
+                              alt={item.productName}
                               className="h-10 w-10"
                             />
                           </div>

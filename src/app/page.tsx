@@ -74,7 +74,7 @@ function HeroBannerCarousel({
     >
       <div className="overflow-hidden">
         <div
-          className="flex transition-transform duration-700 ease-in-out"
+          className="flex items-center transition-transform duration-700 ease-in-out"
           style={{ transform: `translateX(-${safeIdx * 100}%)` }}
         >
           {banners.map((item) => (
@@ -82,45 +82,47 @@ function HeroBannerCarousel({
               {item.type === "text" ? (
                 <div className="grid items-center gap-6 sm:gap-10 lg:grid-cols-12">
                   <div className="lg:col-span-7">
-                    <div className="inline-flex items-center gap-2 rounded-full border border-farm/20 bg-white px-3.5 py-1.5 text-xs font-bold text-farm-dark shadow-2xs">
-                      <Droplets className="h-3.5 w-3.5 shrink-0 text-farm" />
-                      <span>{item.badgeText}</span>
+                    <div className="inline-flex items-center gap-1.5 rounded-full border border-farm/20 bg-white px-2.5 py-1 text-[11px] font-bold text-farm-dark shadow-2xs sm:gap-2 sm:px-3.5 sm:py-1.5 sm:text-xs">
+                      <Droplets className="h-3 w-3 shrink-0 text-farm sm:h-3.5 sm:w-3.5" />
+                      <span className="truncate">{item.badgeText}</span>
                     </div>
 
-                    <h1 className="mt-4 font-serif text-3xl font-medium leading-[1.12] tracking-tight text-foreground sm:text-4xl lg:text-[2.85rem]">
+                    <h1 className="mt-2.5 font-serif text-[24px] font-medium leading-[1.14] tracking-tight text-foreground sm:mt-4 sm:text-4xl lg:text-[2.85rem]">
                       {item.headline}{" "}
                       <span className="italic text-farm">
                         {item.highlightedHeadline}
                       </span>
                     </h1>
 
-                    <p className="mt-3.5 max-w-xl text-sm leading-relaxed text-slate-muted sm:text-[15px]">
+                    <p className="mt-2 max-w-xl text-xs leading-relaxed text-slate-muted sm:mt-3.5 sm:text-[15px]">
                       {item.subtitle}
                     </p>
 
-                    <div className="mt-6 flex flex-col gap-3 sm:mt-7 sm:flex-row sm:flex-wrap sm:items-center">
+                    <div className="mt-4 grid grid-cols-2 gap-2 sm:mt-7 sm:flex sm:flex-wrap sm:items-center sm:gap-3">
                       <Link
                         href="/products"
-                        className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-2xl bg-farm px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-farm/20 transition hover:bg-farm-dark sm:w-auto"
+                        className="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-xl bg-farm px-3 py-2 text-xs font-semibold text-white shadow-md shadow-farm/20 transition hover:bg-farm-dark sm:min-h-[48px] sm:gap-2 sm:rounded-2xl sm:px-6 sm:py-3 sm:text-sm sm:shadow-lg"
                       >
-                        {item.ctaText}
-                        <ArrowRight className="h-4 w-4" />
+                        <span className="truncate">{item.ctaText}</span>
+                        <ArrowRight className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
                       </Link>
 
                       <button
                         type="button"
                         onClick={onOpenPincode}
-                        className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-2xl border border-farm/25 bg-white px-5 py-3 text-sm font-semibold text-farm-dark shadow-2xs transition hover:bg-farm-soft sm:w-auto"
+                        className="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-xl border border-farm/25 bg-white px-3 py-2 text-xs font-semibold text-farm-dark shadow-2xs transition hover:bg-farm-soft sm:min-h-[48px] sm:gap-2 sm:rounded-2xl sm:px-5 sm:py-3 sm:text-sm"
                       >
-                        <MapPin className="h-4 w-4 shrink-0 text-farm" />
-                        {verifiedLocation
-                          ? `${verifiedLocation.areaName} (${verifiedLocation.pincode})`
-                          : "Check Delivery Pincode"}
+                        <MapPin className="h-3.5 w-3.5 shrink-0 text-farm sm:h-4 sm:w-4" />
+                        <span className="truncate">
+                          {verifiedLocation
+                            ? `${verifiedLocation.areaName} (${verifiedLocation.pincode})`
+                            : "Check Pincode"}
+                        </span>
                       </button>
                     </div>
                   </div>
 
-                  <div className="flex justify-center lg:col-span-5 lg:justify-end">
+                  <div className="hidden justify-center lg:col-span-5 lg:flex lg:justify-end">
                     <div className="flex w-full max-w-sm flex-col items-center rounded-3xl border border-farm/15 bg-white p-6 text-center shadow-xl shadow-farm/10 sm:p-8">
                       <div className="relative h-40 w-48 sm:h-60 sm:w-68">
                         <Image
@@ -172,7 +174,7 @@ function HeroBannerCarousel({
 
       {/* Carousel Dots when > 1 Banner */}
       {banners.length > 1 && (
-        <div className="mt-6 flex items-center justify-center gap-2">
+        <div className="mt-4 flex items-center justify-center gap-2 sm:mt-6">
           {banners.map((b, i) => (
             <button
               key={b.id}

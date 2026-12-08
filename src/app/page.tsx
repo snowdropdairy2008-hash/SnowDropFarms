@@ -15,7 +15,6 @@ import {
 import { DairyProduct, HomeBannerItem } from "@/data/dairyConfig";
 import { usePincodeCart } from "@/context/PincodeCartContext";
 import { ProductIllustration } from "@/components/ProductIllustration";
-import { ProductDetailsModal } from "@/components/ProductDetailsModal";
 import { Reveal } from "@/components/Reveal";
 
 function HeroBannerCarousel({
@@ -197,7 +196,6 @@ function HeroBannerCarousel({
 export default function HomePage() {
   const { isHydrated, store, verifiedLocation, openPincodePopup } =
     usePincodeCart();
-  const [activeProduct, setActiveProduct] = useState<DairyProduct | null>(null);
 
   // Pick a clean 4-product glimpse (1 representative per category where available)
   const featuredProducts = useMemo(() => {
@@ -305,9 +303,8 @@ export default function HomePage() {
             const firstPack = product.packSizes[0]?.label ?? "";
             return (
               <Reveal key={product.id} delay={idx * 80} className="h-full">
-                <button
-                  type="button"
-                  onClick={() => setActiveProduct(product)}
+                <Link
+                  href={`/products/${encodeURIComponent(product.id)}`}
                   className="group flex h-full w-full flex-col items-start rounded-3xl border border-stone-200/80 bg-white p-5 text-left shadow-2xs transition hover:-translate-y-0.5 hover:border-farm/35 hover:shadow-lg hover:shadow-farm/10"
                 >
                 <div className="flex w-full items-center justify-center rounded-2xl bg-cream/75 py-5">
@@ -338,7 +335,7 @@ export default function HomePage() {
                     Details →
                   </span>
                 </div>
-                </button>
+                </Link>
               </Reveal>
             );
           })}
@@ -379,13 +376,6 @@ export default function HomePage() {
           </div>
         </Reveal>
       </section>
-
-      {/* Quick Product Details Modal when clicking a featured card */}
-      <ProductDetailsModal
-        key={activeProduct?.id ?? "none"}
-        product={activeProduct}
-        onClose={() => setActiveProduct(null)}
-      />
     </div>
   );
 }

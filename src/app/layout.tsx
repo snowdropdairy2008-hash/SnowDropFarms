@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { Cormorant_Garamond, Inter, Playfair_Display } from "next/font/google";
 import "./globals.css";
@@ -44,10 +45,14 @@ export default function RootLayout({
     >
       <body className="min-h-full flex flex-col bg-background text-foreground text-[15px]">
         <PincodeCartProvider>
-          <Navbar />
+          <Suspense fallback={<div className="h-14 border-b border-farm/10 bg-background sm:h-[68px]" />}>
+            <Navbar />
+          </Suspense>
           <main className="flex-1">{children}</main>
-          <Footer />
-          <PincodePopupModal />
+          <Suspense fallback={null}>
+            <Footer />
+            <PincodePopupModal />
+          </Suspense>
         </PincodeCartProvider>
       </body>
     </html>

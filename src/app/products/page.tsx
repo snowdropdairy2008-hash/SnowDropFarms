@@ -3,14 +3,9 @@
 import React, { useMemo, useState } from "react";
 import Link from "next/link";
 import { CheckCircle2, MapPin, Search, Sparkles } from "lucide-react";
-import {
-  DairyProduct,
-  PRODUCT_CATEGORIES,
-  ProductCategory,
-} from "@/data/dairyConfig";
+import { PRODUCT_CATEGORIES, ProductCategory } from "@/data/dairyConfig";
 import { usePincodeCart } from "@/context/PincodeCartContext";
 import { ProductCard } from "@/components/ProductCard";
-import { ProductDetailsModal } from "@/components/ProductDetailsModal";
 import { Reveal } from "@/components/Reveal";
 
 export default function ProductsPage() {
@@ -19,7 +14,6 @@ export default function ProductsPage() {
   const [selectedCategory, setSelectedCategory] =
     useState<ProductCategory>("All");
   const [searchQuery, setSearchQuery] = useState("");
-  const [activeProduct, setActiveProduct] = useState<DairyProduct | null>(null);
 
   const filteredProducts = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -158,22 +152,12 @@ export default function ProductsPage() {
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {filteredProducts.map((product, idx) => (
               <Reveal key={product.id} delay={(idx % 6) * 60}>
-                <ProductCard
-                  product={product}
-                  onOpenDetails={(prod) => setActiveProduct(prod)}
-                />
+                <ProductCard product={product} />
               </Reveal>
             ))}
           </div>
         )}
       </section>
-
-      {/* Product Details Modal */}
-      <ProductDetailsModal
-        key={activeProduct?.id ?? "none"}
-        product={activeProduct}
-        onClose={() => setActiveProduct(null)}
-      />
     </div>
   );
 }

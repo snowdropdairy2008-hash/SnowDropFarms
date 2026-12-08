@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
 import { Check, Eye, Minus, Plus, ShoppingBag, Sparkles } from "lucide-react";
 import { DairyProduct, DeliveryFrequency } from "@/data/dairyConfig";
 import { usePincodeCart } from "@/context/PincodeCartContext";
@@ -9,7 +10,6 @@ import { DeliveryTypeSelect } from "./DeliveryTypeSelect";
 
 interface ProductCardProps {
   product: DairyProduct;
-  onOpenDetails?: (product: DairyProduct) => void;
 }
 
 function getDefaultFrequency(category: DairyProduct["category"]): DeliveryFrequency {
@@ -18,7 +18,8 @@ function getDefaultFrequency(category: DairyProduct["category"]): DeliveryFreque
     : "Daily";
 }
 
-export function ProductCard({ product, onOpenDetails }: ProductCardProps) {
+export function ProductCard({ product }: ProductCardProps) {
+  const productHref = `/products/${encodeURIComponent(product.id)}`;
   const { addToCart } = usePincodeCart();
   const [selectedPackIdx, setSelectedPackIdx] = useState(0);
   const [quantity, setQuantity] = useState(1);
@@ -55,11 +56,9 @@ export function ProductCard({ product, onOpenDetails }: ProductCardProps) {
     <article className="group flex flex-col justify-between rounded-3xl border border-stone-200/80 bg-white p-5 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-farm/30 hover:shadow-xl hover:shadow-farm/10">
       <div>
         {/* Clickable Visual Header */}
-        <div
-          onClick={() => onOpenDetails?.(product)}
-          className={`relative flex items-center justify-center rounded-2xl bg-cream/75 py-5 ${
-            onOpenDetails ? "cursor-pointer" : ""
-          }`}
+        <Link
+          href={productHref}
+          className="relative flex items-center justify-center rounded-2xl bg-cream/75 py-5"
         >
           <ProductIllustration
             type={product.illustrationType}
@@ -78,21 +77,17 @@ export function ProductCard({ product, onOpenDetails }: ProductCardProps) {
               {product.badge}
             </span>
           )}
-        </div>
+        </Link>
 
         {/* Concise Title & Price */}
         <div className="mt-4">
           <div className="flex items-start justify-between gap-2">
-            <h3
-              onClick={() => onOpenDetails?.(product)}
-              className={`font-serif text-xl font-semibold leading-snug text-foreground ${
-                onOpenDetails
-                  ? "cursor-pointer transition hover:text-farm"
-                  : ""
-              }`}
+            <Link
+              href={productHref}
+              className="font-serif text-xl font-semibold leading-snug text-foreground transition hover:text-farm"
             >
               {product.name}
-            </h3>
+            </Link>
             <div className="shrink-0 text-right">
               <span className="text-lg font-bold text-farm">
                 ₹{selectedPack.price}
@@ -107,16 +102,13 @@ export function ProductCard({ product, onOpenDetails }: ProductCardProps) {
             {product.tagline}
           </p>
 
-          {onOpenDetails && (
-            <button
-              type="button"
-              onClick={() => onOpenDetails(product)}
-              className="mt-2.5 inline-flex items-center gap-1.5 text-xs font-bold text-farm hover:text-farm-dark hover:underline"
-            >
-              <Eye className="h-3.5 w-3.5" />
-              View Details &amp; Measurements
-            </button>
-          )}
+          <Link
+            href={productHref}
+            className="mt-2.5 inline-flex items-center gap-1.5 text-xs font-bold text-farm hover:text-farm-dark hover:underline"
+          >
+            <Eye className="h-3.5 w-3.5" />
+            View Details &amp; Measurements
+          </Link>
         </div>
       </div>
 

@@ -1,11 +1,11 @@
-export const WHATSAPP_NUMBER = "919876543210";
+export const WHATSAPP_NUMBER = "917505855555";
 
 export const FARM_CONTACT_INFO = {
   brandName: "Snow Drop Farms",
   crestName: "Dairy Products",
   addressLine1: "Plot 42, Green Meadows, Near Financial District",
   addressLine2: "Gachibowli, Hyderabad, Telangana - 500032",
-  phoneDisplay: "+91 98765 43210",
+  phoneDisplay: "+91 75058 55555",
   email: "care@snowdropfarms.com",
   supportHours: "6:00 AM – 8:00 PM (Mon – Sun)",
   mapEmbedUrl:

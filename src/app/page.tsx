@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -28,111 +28,147 @@ function HeroBannerCarousel({
   onOpenPincode: () => void;
 }) {
   const [slideIdx, setSlideIdx] = useState(0);
-  const [paused, setPaused] = useState(false);
+  const pointerStartX = useRef<number | null>(null);
 
   const safeIdx = slideIdx < banners.length ? slideIdx : 0;
 
+  // Automatically scroll to the next banner every 5 seconds (and reset timer on manual change)
   useEffect(() => {
-    if (banners.length <= 1 || paused) return;
-    const timer = setInterval(() => {
-      setSlideIdx((prev) => (prev + 1) % banners.length);
+    if (banners.length <= 1) return;
+    const timer = setTimeout(() => {
+      setSlideIdx((safeIdx + 1) % banners.length);
     }, 5000);
-    return () => clearInterval(timer);
-  }, [banners.length, paused]);
+    return () => clearTimeout(timer);
+  }, [banners.length, safeIdx]);
 
-  const current = banners[safeIdx];
-  if (!current) return null;
+  const handleSwipeEnd = (endX: number) => {
+    if (pointerStartX.current === null || banners.length <= 1) return;
+    const delta = endX - pointerStartX.current;
+    pointerStartX.current = null;
+    if (Math.abs(delta) < 40) return;
+    if (delta < 0) {
+      setSlideIdx((safeIdx + 1) % banners.length);
+    } else {
+      setSlideIdx((safeIdx - 1 + banners.length) % banners.length);
+    }
+  };
+
+  if (banners.length === 0) return null;
 
   return (
     <div
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
       className="relative"
+      onTouchStart={(e) => {
+        pointerStartX.current = e.touches[0]?.clientX ?? null;
+      }}
+      onTouchEnd={(e) => {
+        const x = e.changedTouches[0]?.clientX;
+        if (typeof x === "number") handleSwipeEnd(x);
+      }}
+      onMouseDown={(e) => {
+        pointerStartX.current = e.clientX;
+      }}
+      onMouseUp={(e) => {
+        handleSwipeEnd(e.clientX);
+      }}
     >
-      {current.type === "text" ? (
-        <div className="grid items-center gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-7">
-            <div className="inline-flex items-center gap-2 rounded-full border border-farm/20 bg-white px-3.5 py-1.5 text-xs font-bold text-farm-dark shadow-2xs">
-              <Droplets className="h-3.5 w-3.5 text-farm" />
-              <span>{current.badgeText}</span>
+      <div className="overflow-hidden">
+        <div
+          className="flex transition-transform duration-700 ease-in-out"
+          style={{ transform: `translateX(-${safeIdx * 100}%)` }}
+        >
+          {banners.map((item) => (
+            <div key={item.id} className="w-full shrink-0">
+              {item.type === "text" ? (
+                <div className="grid items-center gap-10 lg:grid-cols-12">
+                  <div className="lg:col-span-7">
+                    <div className="inline-flex items-center gap-2 rounded-full border border-farm/20 bg-white px-3.5 py-1.5 text-xs font-bold text-farm-dark shadow-2xs">
+                      <Droplets className="h-3.5 w-3.5 text-farm" />
+                      <span>{item.badgeText}</span>
+                    </div>
+
+                    <h1 className="mt-4 font-serif text-3xl font-medium leading-[1.12] tracking-tight text-foreground sm:text-4xl lg:text-[2.85rem]">
+                      {item.headline}{" "}
+                      <span className="italic text-farm">
+                        {item.highlightedHeadline}
+                      </span>
+                    </h1>
+
+                    <p className="mt-3.5 max-w-xl text-sm leading-relaxed text-slate-muted sm:text-[15px]">
+                      {item.subtitle}
+                    </p>
+
+                    <div className="mt-7 flex flex-wrap items-center gap-3">
+                      <Link
+                        href="/products"
+                        className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-2xl bg-farm px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-farm/20 transition hover:bg-farm-dark"
+                      >
+                        {item.ctaText}
+                        <ArrowRight className="h-4 w-4" />
+                      </Link>
+
+                      <button
+                        type="button"
+                        onClick={onOpenPincode}
+                        className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-2xl border border-farm/25 bg-white px-5 py-3 text-sm font-semibold text-farm-dark shadow-2xs transition hover:bg-farm-soft"
+                      >
+                        <MapPin className="h-4 w-4 text-farm" />
+                        {verifiedLocation
+                          ? `${verifiedLocation.areaName} (${verifiedLocation.pincode})`
+                          : "Check Delivery Pincode"}
+                      </button>
+                    </div>
+                  </div>
+
+                  <div className="flex justify-center lg:col-span-5 lg:justify-end">
+                    <div className="flex w-full max-w-sm flex-col items-center rounded-3xl border border-farm/15 bg-white p-8 text-center shadow-xl shadow-farm/10">
+                      <div className="relative h-56 w-64 sm:h-60 sm:w-68">
+                        <Image
+                          src="/brand-logo.png"
+                          alt="Snow Drop Farms Logo"
+                          fill
+                          sizes="272px"
+                          unoptimized
+                          className="object-contain"
+                          priority
+                        />
+                      </div>
+                      <p className="mt-3 font-serif text-xl font-semibold text-farm-dark">
+                        Snow Drop Farms
+                      </p>
+                      <p className="mt-1 text-xs font-medium text-slate-muted">
+                        Pure • Unprocessed • Farm-Fresh Daily
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              ) : (
+                <div className="overflow-hidden rounded-3xl border border-farm/15 bg-white shadow-xl shadow-farm/10">
+                  {item.linkHref ? (
+                    <Link href={item.linkHref} className="block">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={item.imageUrl}
+                        alt={item.altText || "Snow Drop Farms Banner"}
+                        draggable={false}
+                        className="h-[240px] w-full object-cover sm:h-[360px] lg:h-[430px]"
+                      />
+                    </Link>
+                  ) : (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={item.imageUrl}
+                      alt={item.altText || "Snow Drop Farms Banner"}
+                      draggable={false}
+                      className="h-[240px] w-full object-cover sm:h-[360px] lg:h-[430px]"
+                    />
+                  )}
+                </div>
+              )}
             </div>
-
-            <h1 className="mt-4 font-serif text-3xl font-medium leading-[1.12] tracking-tight text-foreground sm:text-4xl lg:text-[2.85rem]">
-              {current.headline}{" "}
-              <span className="italic text-farm">
-                {current.highlightedHeadline}
-              </span>
-            </h1>
-
-            <p className="mt-3.5 max-w-xl text-sm leading-relaxed text-slate-muted sm:text-[15px]">
-              {current.subtitle}
-            </p>
-
-            <div className="mt-7 flex flex-wrap items-center gap-3">
-              <Link
-                href="/products"
-                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-2xl bg-farm px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-farm/20 transition hover:bg-farm-dark"
-              >
-                {current.ctaText}
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-
-              <button
-                type="button"
-                onClick={onOpenPincode}
-                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-2xl border border-farm/25 bg-white px-5 py-3 text-sm font-semibold text-farm-dark shadow-2xs transition hover:bg-farm-soft"
-              >
-                <MapPin className="h-4 w-4 text-farm" />
-                {verifiedLocation
-                  ? `${verifiedLocation.areaName} (${verifiedLocation.pincode})`
-                  : "Check Delivery Pincode"}
-              </button>
-            </div>
-          </div>
-
-          <div className="flex justify-center lg:col-span-5 lg:justify-end">
-            <div className="flex w-full max-w-sm flex-col items-center rounded-3xl border border-farm/15 bg-white p-8 text-center shadow-xl shadow-farm/10">
-              <div className="relative h-56 w-64 sm:h-60 sm:w-68">
-                <Image
-                  src="/brand-logo.png"
-                  alt="Snow Drop Farms Logo"
-                  fill
-                  sizes="272px"
-                  unoptimized
-                  className="object-contain"
-                  priority
-                />
-              </div>
-              <p className="mt-3 font-serif text-xl font-semibold text-farm-dark">
-                Snow Drop Farms
-              </p>
-              <p className="mt-1 text-xs font-medium text-slate-muted">
-                Pure • Unprocessed • Farm-Fresh Daily
-              </p>
-            </div>
-          </div>
+          ))}
         </div>
-      ) : (
-        <div className="overflow-hidden rounded-3xl border border-farm/15 bg-white shadow-xl shadow-farm/10">
-          {current.linkHref ? (
-            <Link href={current.linkHref} className="block">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={current.imageUrl}
-                alt={current.altText || "Snow Drop Farms Banner"}
-                className="h-[240px] w-full object-cover sm:h-[360px] lg:h-[430px]"
-              />
-            </Link>
-          ) : (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
-              src={current.imageUrl}
-              alt={current.altText || "Snow Drop Farms Banner"}
-              className="h-[240px] w-full object-cover sm:h-[360px] lg:h-[430px]"
-            />
-          )}
-        </div>
-      )}
+      </div>
 
       {/* Carousel Dots when > 1 Banner */}
       {banners.length > 1 && (

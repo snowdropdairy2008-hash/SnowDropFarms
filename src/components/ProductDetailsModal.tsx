@@ -64,28 +64,28 @@ export function ProductDetailsModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-4 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-3 sm:p-4 backdrop-blur-xs"
       role="dialog"
       aria-modal="true"
       aria-labelledby="product-detail-title"
     >
-      <div className="relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-3xl border border-farm/20 bg-white p-6 shadow-2xl sm:p-8">
+      <div className="relative max-h-[92dvh] w-full max-w-2xl overflow-y-auto rounded-3xl border border-farm/20 bg-white p-5 shadow-2xl sm:p-8">
         <button
           type="button"
           onClick={onClose}
           aria-label="Close product details"
-          className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full border border-stone-200 bg-background text-foreground transition hover:bg-cream"
+          className="sticky top-0 z-10 float-right flex h-9 w-9 items-center justify-center rounded-full border border-stone-200 bg-background text-foreground transition hover:bg-cream sm:h-10 sm:w-10"
         >
-          <X className="h-5 w-5" />
+          <X className="h-4.5 w-4.5 sm:h-5 sm:w-5" />
         </button>
 
-        <div className="grid gap-6 md:grid-cols-12">
+        <div className="grid gap-5 md:grid-cols-12 md:gap-6">
           {/* Left Visual & Highlights */}
           <div className="md:col-span-5">
-            <div className="relative flex items-center justify-center rounded-2xl bg-cream/80 py-8">
+            <div className="relative flex items-center justify-center rounded-2xl bg-cream/80 py-5 sm:py-8">
               <ProductIllustration
                 type={product.illustrationType}
-                className="h-40 w-40"
+                className="h-32 w-32 sm:h-40 sm:w-40"
               />
               {product.badge && (
                 <span className="absolute left-3 top-3 inline-flex items-center gap-1 rounded-full bg-ghee-soft px-2.5 py-1 text-[11px] font-bold text-amber-800">

@@ -36,6 +36,13 @@ export type HomeBannerItem = TextBannerItem | ImageBannerItem;
 
 export const DEFAULT_BANNERS: HomeBannerItem[] = [
   {
+    id: "banner-hero-image",
+    type: "image",
+    imageUrl: "/hero-banner.jpg",
+    altText: "Snow Drop Farms - Pure Goodness, Naturally Yours",
+    linkHref: "/products",
+  },
+  {
     id: "banner-default-text",
     type: "text",
     badgeText: "Snow Drop Farms • Pure Farm-to-Doorstep Dairy",

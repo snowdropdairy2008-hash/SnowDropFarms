@@ -29,7 +29,9 @@
   --font-brand: var(--font-playfair), ui-serif, Georgia, serif;
 }
 
-html {
+html,
+body {
+  overflow-x: clip;
   scroll-behavior: smooth;
 }
 

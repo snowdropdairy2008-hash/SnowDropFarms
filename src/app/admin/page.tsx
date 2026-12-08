@@ -902,10 +902,10 @@ export default function AdminPage() {
   };
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8 pb-24 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-7xl px-4 py-6 pb-20 sm:px-6 sm:py-8 sm:pb-24 lg:px-8">
       {/* Minimal Admin Header: Heading + Top-Right "A" Logout Icon */}
-      <div className="flex items-center justify-between gap-4 border-b border-farm/10 pb-5">
-        <h1 className="font-serif text-3xl font-medium text-foreground sm:text-[2.15rem]">
+      <div className="flex items-center justify-between gap-3 border-b border-farm/10 pb-4 sm:gap-4 sm:pb-5">
+        <h1 className="font-serif text-2xl font-medium text-foreground sm:text-[2.15rem]">
           Snow Drop Farms{" "}
           <span className="italic text-farm">Management</span>
         </h1>
@@ -942,7 +942,7 @@ export default function AdminPage() {
 
       {/* KPI Cards */}
       <Reveal delay={80}>
-        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
         <div className="rounded-2xl border border-farm/20 bg-white p-5 shadow-2xs">
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold uppercase tracking-wider text-slate-muted">
@@ -1006,7 +1006,7 @@ export default function AdminPage() {
       </Reveal>
 
       {/* Navigation Tabs */}
-      <div className="mt-7 flex flex-wrap gap-2">
+      <div className="mt-7 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
         {[
           {
             id: "overview" as const,
@@ -1036,14 +1036,14 @@ export default function AdminPage() {
               key={tab.id}
               type="button"
               onClick={() => setActiveTab(tab.id)}
-              className={`inline-flex min-h-[44px] items-center gap-2 rounded-2xl px-4 py-2 text-xs font-bold transition sm:text-sm ${
+              className={`inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-2xl px-3 py-2 text-center text-xs font-bold transition sm:justify-start sm:gap-2 sm:px-4 sm:text-sm ${
                 active
                   ? "bg-farm text-white shadow-md shadow-farm/20"
                   : "border border-stone-200 bg-white text-slate-muted hover:border-farm/40 hover:text-foreground"
               }`}
             >
-              <Icon className="h-4 w-4" />
-              {tab.label}
+              <Icon className="h-4 w-4 shrink-0" />
+              <span className="truncate">{tab.label}</span>
             </button>
           );
         })}

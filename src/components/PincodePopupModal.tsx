@@ -44,20 +44,20 @@ function PincodePopupDialogBody({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-4 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-3.5 backdrop-blur-xs sm:p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="pincode-popup-title"
     >
-      <div className="relative w-full max-w-md rounded-3xl border border-farm/20 bg-white p-6 shadow-2xl sm:p-7">
+      <div className="relative max-h-[92dvh] w-full max-w-md overflow-y-auto rounded-3xl border border-farm/20 bg-white p-5 shadow-2xl sm:p-7">
         {/* Top-Right Cross Mark */}
         <button
           type="button"
           onClick={onClose}
           aria-label="Close pincode popup"
-          className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full border border-stone-200 bg-background text-foreground transition hover:bg-cream hover:text-farm-dark"
+          className="absolute right-3.5 top-3.5 flex h-9 w-9 items-center justify-center rounded-full border border-stone-200 bg-background text-foreground transition hover:bg-cream hover:text-farm-dark sm:right-4 sm:top-4 sm:h-10 sm:w-10"
         >
-          <X className="h-5 w-5" />
+          <X className="h-4.5 w-4.5 sm:h-5 sm:w-5" />
         </button>
 
         <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-farm-soft text-farm">

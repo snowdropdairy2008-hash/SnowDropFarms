@@ -240,21 +240,21 @@ export default function SelectionPage() {
             <div
               role="tablist"
               aria-label="Selection and Orders tabs"
-              className="inline-flex rounded-2xl border border-farm/15 bg-white p-1 shadow-2xs"
+              className="grid w-full grid-cols-2 rounded-2xl border border-farm/15 bg-white p-1 shadow-2xs sm:inline-flex sm:w-auto"
             >
               <button
                 type="button"
                 role="tab"
                 aria-selected={activeTab === "selection"}
                 onClick={() => setActiveTab("selection")}
-                className={`inline-flex min-h-[42px] items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold transition sm:text-sm ${
+                className={`inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-xs font-semibold transition sm:gap-2 sm:px-4 sm:text-sm ${
                   activeTab === "selection"
                     ? "bg-farm text-white shadow-sm"
                     : "text-slate-muted hover:text-foreground"
                 }`}
               >
-                <ShoppingBag className="h-4 w-4" />
-                <span>Current Selection</span>
+                <ShoppingBag className="h-4 w-4 shrink-0" />
+                <span className="truncate">Current Selection</span>
                 <span
                   className={`inline-flex h-5 min-w-[20px] items-center justify-center rounded-full px-1.5 text-[11px] font-bold ${
                     activeTab === "selection"
@@ -271,14 +271,14 @@ export default function SelectionPage() {
                 role="tab"
                 aria-selected={activeTab === "orders"}
                 onClick={() => setActiveTab("orders")}
-                className={`inline-flex min-h-[42px] items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold transition sm:text-sm ${
+                className={`inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-xs font-semibold transition sm:gap-2 sm:px-4 sm:text-sm ${
                   activeTab === "orders"
                     ? "bg-farm text-white shadow-sm"
                     : "text-slate-muted hover:text-foreground"
                 }`}
               >
-                <History className="h-4 w-4" />
-                <span>My Orders</span>
+                <History className="h-4 w-4 shrink-0" />
+                <span className="truncate">My Orders</span>
                 <span
                   className={`inline-flex h-5 min-w-[20px] items-center justify-center rounded-full px-1.5 text-[11px] font-bold ${
                     activeTab === "orders"
@@ -736,7 +736,7 @@ export default function SelectionPage() {
                         <button
                           type="button"
                           onClick={() => handleReorder(order)}
-                          className="inline-flex min-h-[42px] items-center gap-2 rounded-xl bg-farm px-4 py-2 text-xs font-bold text-white shadow-sm shadow-farm/20 transition hover:bg-farm-dark sm:text-sm"
+                          className="inline-flex min-h-[42px] w-full items-center justify-center gap-2 rounded-xl bg-farm px-4 py-2 text-xs font-bold text-white shadow-sm shadow-farm/20 transition hover:bg-farm-dark sm:w-auto sm:text-sm"
                         >
                           <RotateCcw className="h-4 w-4" />
                           Reorder to Selection

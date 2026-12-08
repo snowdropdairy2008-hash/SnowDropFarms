@@ -102,7 +102,7 @@ interface PincodeCartContextValue {
 const LOCATION_STORAGE_KEY = "hdd_verified_location_v2";
 const CART_STORAGE_KEY = "hdd_dairy_selection_v2";
 const ORDERS_STORAGE_KEY = "hdd_my_orders_v1";
-const STORE_STORAGE_KEY = "hdd_admin_store_v2";
+const STORE_STORAGE_KEY = "hdd_admin_store_v3";
 const STORAGE_CHANGE_EVENT = "hdd-local-storage-change";
 
 const emptySubscribe = () => () => {};

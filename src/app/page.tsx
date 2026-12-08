@@ -80,10 +80,10 @@ function HeroBannerCarousel({
           {banners.map((item) => (
             <div key={item.id} className="w-full shrink-0">
               {item.type === "text" ? (
-                <div className="grid items-center gap-10 lg:grid-cols-12">
+                <div className="grid items-center gap-6 sm:gap-10 lg:grid-cols-12">
                   <div className="lg:col-span-7">
                     <div className="inline-flex items-center gap-2 rounded-full border border-farm/20 bg-white px-3.5 py-1.5 text-xs font-bold text-farm-dark shadow-2xs">
-                      <Droplets className="h-3.5 w-3.5 text-farm" />
+                      <Droplets className="h-3.5 w-3.5 shrink-0 text-farm" />
                       <span>{item.badgeText}</span>
                     </div>
 
@@ -98,10 +98,10 @@ function HeroBannerCarousel({
                       {item.subtitle}
                     </p>
 
-                    <div className="mt-7 flex flex-wrap items-center gap-3">
+                    <div className="mt-6 flex flex-col gap-3 sm:mt-7 sm:flex-row sm:flex-wrap sm:items-center">
                       <Link
                         href="/products"
-                        className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-2xl bg-farm px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-farm/20 transition hover:bg-farm-dark"
+                        className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-2xl bg-farm px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-farm/20 transition hover:bg-farm-dark sm:w-auto"
                       >
                         {item.ctaText}
                         <ArrowRight className="h-4 w-4" />
@@ -110,9 +110,9 @@ function HeroBannerCarousel({
                       <button
                         type="button"
                         onClick={onOpenPincode}
-                        className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-2xl border border-farm/25 bg-white px-5 py-3 text-sm font-semibold text-farm-dark shadow-2xs transition hover:bg-farm-soft"
+                        className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-2xl border border-farm/25 bg-white px-5 py-3 text-sm font-semibold text-farm-dark shadow-2xs transition hover:bg-farm-soft sm:w-auto"
                       >
-                        <MapPin className="h-4 w-4 text-farm" />
+                        <MapPin className="h-4 w-4 shrink-0 text-farm" />
                         {verifiedLocation
                           ? `${verifiedLocation.areaName} (${verifiedLocation.pincode})`
                           : "Check Delivery Pincode"}
@@ -121,8 +121,8 @@ function HeroBannerCarousel({
                   </div>
 
                   <div className="flex justify-center lg:col-span-5 lg:justify-end">
-                    <div className="flex w-full max-w-sm flex-col items-center rounded-3xl border border-farm/15 bg-white p-8 text-center shadow-xl shadow-farm/10">
-                      <div className="relative h-56 w-64 sm:h-60 sm:w-68">
+                    <div className="flex w-full max-w-sm flex-col items-center rounded-3xl border border-farm/15 bg-white p-6 text-center shadow-xl shadow-farm/10 sm:p-8">
+                      <div className="relative h-40 w-48 sm:h-60 sm:w-68">
                         <Image
                           src="/brand-logo.png"
                           alt="Snow Drop Farms Logo"
@@ -143,7 +143,7 @@ function HeroBannerCarousel({
                   </div>
                 </div>
               ) : (
-                <div className="overflow-hidden rounded-3xl border border-farm/15 bg-white shadow-xl shadow-farm/10">
+                <div className="mx-auto w-full max-w-5xl overflow-hidden rounded-2xl border border-farm/15 bg-white shadow-xl shadow-farm/10 sm:rounded-3xl">
                   {item.linkHref ? (
                     <Link href={item.linkHref} className="block">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -151,7 +151,7 @@ function HeroBannerCarousel({
                         src={item.imageUrl}
                         alt={item.altText || "Snow Drop Farms Banner"}
                         draggable={false}
-                        className="h-[240px] w-full object-cover sm:h-[360px] lg:h-[430px]"
+                        className="aspect-video w-full bg-white object-contain"
                       />
                     </Link>
                   ) : (
@@ -160,7 +160,7 @@ function HeroBannerCarousel({
                       src={item.imageUrl}
                       alt={item.altText || "Snow Drop Farms Banner"}
                       draggable={false}
-                      className="h-[240px] w-full object-cover sm:h-[360px] lg:h-[430px]"
+                      className="aspect-video w-full bg-white object-contain"
                     />
                   )}
                 </div>

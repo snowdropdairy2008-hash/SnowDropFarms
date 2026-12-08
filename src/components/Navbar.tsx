@@ -35,10 +35,10 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-30 border-b border-farm/10 bg-background/95 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:h-[68px] sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-15 max-w-7xl items-center justify-between gap-2 px-3 sm:h-[68px] sm:gap-3 sm:px-6 lg:px-8">
         {/* Brand Logo & Name */}
-        <Link href="/" className="group flex items-center gap-2.5">
-          <div className="relative h-12 w-14 shrink-0 transition group-hover:scale-105 sm:h-[54px] sm:w-[62px]">
+        <Link href="/" className="group flex min-w-0 items-center gap-2 sm:gap-2.5">
+          <div className="relative h-10 w-11 shrink-0 transition group-hover:scale-105 sm:h-[54px] sm:w-[62px]">
             <Image
               src="/brand-logo.png"
               alt="Snow Drop Farms"
@@ -49,7 +49,7 @@ export function Navbar() {
               priority
             />
           </div>
-          <span className="font-brand text-xl font-semibold italic tracking-tight text-farm-dark sm:text-[1.45rem]">
+          <span className="font-brand whitespace-nowrap text-[17px] font-semibold italic tracking-tight text-farm-dark sm:text-[1.45rem]">
             Snow Drop Farms
           </span>
         </Link>
@@ -78,7 +78,7 @@ export function Navbar() {
         </nav>
 
         {/* Right Controls */}
-        <div className="flex items-center gap-2 sm:gap-2.5">
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2.5">
           {/* Pincode Pill */}
           <button
             type="button"
@@ -92,7 +92,7 @@ export function Navbar() {
           >
             <MapPin className="h-3.5 w-3.5 shrink-0 text-farm" />
             {isHydrated && verifiedLocation ? (
-              <span className="max-w-[100px] truncate sm:max-w-none">
+              <span className="max-w-[72px] truncate sm:max-w-none">
                 {verifiedLocation.areaName} ({verifiedLocation.pincode})
               </span>
             ) : (

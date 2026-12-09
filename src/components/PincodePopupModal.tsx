@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { usePathname } from "next/navigation";
 import {
   AlertCircle,
   ArrowRight,
@@ -13,10 +12,12 @@ import { usePincodeCart } from "@/context/PincodeCartContext";
 
 function PincodePopupDialogBody({
   pincodeError,
+  hasPendingCartItem,
   onVerify,
   onClose,
 }: {
   pincodeError: string | null;
+  hasPendingCartItem: boolean;
   onVerify: (pin: string) => void;
   onClose: () => void;
 }) {
@@ -68,11 +69,14 @@ function PincodePopupDialogBody({
           id="pincode-popup-title"
           className="mt-4 font-serif text-2xl font-bold text-foreground"
         >
-          Check Morning Delivery
+          {hasPendingCartItem
+            ? "Verify Delivery to Add Item"
+            : "Check Morning Delivery"}
         </h2>
         <p className="mt-1.5 text-sm text-slate-muted">
-          Enter your 6-digit Hyderabad pincode to check if we deliver
-          farm-fresh milk &amp; dairy to your doorstep.
+          {hasPendingCartItem
+            ? "Enter your 6-digit pincode to confirm delivery availability. Once verified, this item will be added straight to your Selection."
+            : "Enter your 6-digit Hyderabad pincode to check if we deliver farm-fresh milk & dairy to your doorstep."}
         </p>
 
         <form onSubmit={handleSubmit} className="mt-5 space-y-3">
@@ -105,7 +109,9 @@ function PincodePopupDialogBody({
             type="submit"
             className="inline-flex min-h-[50px] w-full items-center justify-center gap-2 rounded-2xl bg-farm px-5 py-3 text-sm font-semibold text-white shadow-md shadow-farm/20 transition hover:bg-farm-dark"
           >
-            Check Pincode Availability
+            {hasPendingCartItem
+              ? "Verify & Add to Selection"
+              : "Check Pincode Availability"}
             <ArrowRight className="h-4 w-4" />
           </button>
         </form>
@@ -115,75 +121,15 @@ function PincodePopupDialogBody({
 }
 
 export function PincodePopupModal() {
-  const pathname = usePathname();
   const {
-    isHydrated,
-    verifiedLocation,
     isPincodePopupOpen,
+    hasPendingCartItem,
     pincodeError,
-    lastDismissedAt,
     verifiedToast,
-    openPincodePopup,
     closePincodePopup,
     verifyPincode,
     clearVerifiedToast,
   } = usePincodeCart();
-
-  const isAdminRoute = pathname?.startsWith("/admin");
-
-  // 5-second auto-open timer on initial site load if unverified
-  useEffect(() => {
-    if (!isHydrated || isAdminRoute || verifiedLocation || isPincodePopupOpen) {
-      return;
-    }
-    // Only run the 5-second timer if the user hasn't dismissed it yet
-    if (lastDismissedAt > 0) return;
-
-    const timer = setTimeout(() => {
-      openPincodePopup();
-    }, 5000);
-
-    return () => clearTimeout(timer);
-  }, [
-    isHydrated,
-    isAdminRoute,
-    verifiedLocation,
-    isPincodePopupOpen,
-    lastDismissedAt,
-    openPincodePopup,
-  ]);
-
-  // Scroll trigger: opens popup whenever user scrolls while unverified
-  useEffect(() => {
-    if (!isHydrated || isAdminRoute || verifiedLocation || isPincodePopupOpen) {
-      return;
-    }
-
-    const handleScrollAttempt = () => {
-      // Short 450ms cooldown after clicking X so clicking close doesn't immediately re-trigger
-      if (Date.now() - lastDismissedAt < 450) return;
-      openPincodePopup();
-    };
-
-    window.addEventListener("scroll", handleScrollAttempt, { passive: true });
-    window.addEventListener("wheel", handleScrollAttempt, { passive: true });
-    window.addEventListener("touchmove", handleScrollAttempt, {
-      passive: true,
-    });
-
-    return () => {
-      window.removeEventListener("scroll", handleScrollAttempt);
-      window.removeEventListener("wheel", handleScrollAttempt);
-      window.removeEventListener("touchmove", handleScrollAttempt);
-    };
-  }, [
-    isHydrated,
-    isAdminRoute,
-    verifiedLocation,
-    isPincodePopupOpen,
-    lastDismissedAt,
-    openPincodePopup,
-  ]);
 
   // Auto-hide verified confirmation toast
   useEffect(() => {
@@ -197,6 +143,7 @@ export function PincodePopupModal() {
       {isPincodePopupOpen && (
         <PincodePopupDialogBody
           pincodeError={pincodeError}
+          hasPendingCartItem={hasPendingCartItem}
           onVerify={verifyPincode}
           onClose={closePincodePopup}
         />

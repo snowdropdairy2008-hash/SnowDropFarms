@@ -37,7 +37,7 @@ export function ProductCard({ product }: ProductCardProps) {
   const subtotal = selectedPack.price * quantity;
 
   const handleAdd = () => {
-    addToCart({
+    const added = addToCart({
       productId: product.id,
       productName: product.name,
       category: product.category,
@@ -48,8 +48,10 @@ export function ProductCard({ product }: ProductCardProps) {
       illustrationType: product.illustrationType,
       imageUrl: product.imageUrl,
     });
-    setJustAdded(true);
-    setTimeout(() => setJustAdded(false), 1600);
+    if (added) {
+      setJustAdded(true);
+      setTimeout(() => setJustAdded(false), 1600);
+    }
   };
 
   return (

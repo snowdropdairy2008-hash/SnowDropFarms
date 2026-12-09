@@ -117,7 +117,7 @@ function ProductDetailContent() {
   const subtotal = selectedPack.price * quantity;
 
   const handleAdd = () => {
-    addToCart({
+    const added = addToCart({
       productId: product.id,
       productName: product.name,
       category: product.category,
@@ -128,8 +128,10 @@ function ProductDetailContent() {
       illustrationType: product.illustrationType,
       imageUrl: product.imageUrl,
     });
-    setJustAdded(true);
-    setTimeout(() => setJustAdded(false), 1800);
+    if (added) {
+      setJustAdded(true);
+      setTimeout(() => setJustAdded(false), 1800);
+    }
   };
 
   return (

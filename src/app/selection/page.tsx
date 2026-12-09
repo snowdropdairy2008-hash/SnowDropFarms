@@ -108,6 +108,8 @@ export default function SelectionPage() {
     }
     if (effectivePincode.length !== 6) {
       nextErrors.pincode = "Enter a valid 6-digit pincode.";
+    } else if (!store.pincodes[effectivePincode]) {
+      nextErrors.pincode = "Delivery not available to your location.";
     }
     if (cleanAddress.length < 6) {
       nextErrors.address =
@@ -187,12 +189,14 @@ export default function SelectionPage() {
   };
 
   const handleReorder = (order: CustomerOrder) => {
-    reorderItems(order.items);
-    setReorderBanner(
-      `Items from Order #${order.orderNumber} copied to your selection. Add extra items or place your new order below!`
-    );
-    setActiveTab("selection");
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    const added = reorderItems(order.items);
+    if (added) {
+      setReorderBanner(
+        `Items from Order #${order.orderNumber} copied to your selection. Add extra items or place your new order below!`
+      );
+      setActiveTab("selection");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
   };
 
   const handleCopyMessage = async () => {

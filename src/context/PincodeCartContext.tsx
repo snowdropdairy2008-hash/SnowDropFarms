@@ -64,6 +64,7 @@ interface PincodeCartContextValue {
   store: DairyStoreData;
   verifiedLocation: VerifiedLocation | null;
   isPincodePopupOpen: boolean;
+  hasPendingCartItem: boolean;
   pincodeError: string | null;
   lastDismissedAt: number;
   verifiedToast: string | null;
@@ -78,7 +79,7 @@ interface PincodeCartContextValue {
   estimatedTotal: number;
   isDrawerOpen: boolean;
   setDrawerOpen: (open: boolean) => void;
-  addToCart: (item: Omit<CartItem, "key">) => void;
+  addToCart: (item: Omit<CartItem, "key">) => boolean;
   updateItemQuantity: (key: string, delta: number) => void;
   updateItemFrequency: (key: string, frequency: DeliveryFrequency) => void;
   removeItem: (key: string) => void;
@@ -86,7 +87,7 @@ interface PincodeCartContextValue {
   placeOrder: (
     orderData: Omit<CustomerOrder, "id" | "orderNumber" | "createdAt">
   ) => CustomerOrder;
-  reorderItems: (items: CartItem[]) => void;
+  reorderItems: (items: CartItem[]) => boolean;
   // Admin & Contact mutations
   updateBanners: (banners: HomeBannerItem[]) => Promise<void>;
   upsertPincode: (pincode: string, areaName: string) => Promise<void>;
@@ -155,6 +156,26 @@ const PincodeCartContext = createContext<PincodeCartContextValue | undefined>(
   undefined
 );
 
+function mergeCartItems(
+  currentCart: CartItem[],
+  incoming: Omit<CartItem, "key">[]
+): CartItem[] {
+  const nextCart = [...currentCart];
+  for (const item of incoming) {
+    const key = `${item.productId}__${item.packLabel}__${item.frequency}`;
+    const existingIdx = nextCart.findIndex((entry) => entry.key === key);
+    if (existingIdx >= 0) {
+      nextCart[existingIdx] = {
+        ...nextCart[existingIdx],
+        quantity: nextCart[existingIdx].quantity + item.quantity,
+      };
+    } else {
+      nextCart.push({ ...item, key });
+    }
+  }
+  return nextCart;
+}
+
 export function PincodeCartProvider({
   children,
 }: {
@@ -191,6 +212,9 @@ export function PincodeCartProvider({
   );
 
   const [isPincodePopupOpen, setPincodePopupOpen] = useState(false);
+  const [pendingCartItems, setPendingCartItems] = useState<
+    Omit<CartItem, "key">[]
+  >([]);
   const [pincodeError, setPincodeError] = useState<string | null>(null);
   const [lastDismissedAt, setLastDismissedAt] = useState(0);
   const [verifiedToast, setVerifiedToast] = useState<string | null>(null);
@@ -299,11 +323,13 @@ export function PincodeCartProvider({
   }, [isHydrated, ordersRaw]);
 
   const openPincodePopup = useCallback(() => {
+    setPendingCartItems([]);
     setPincodeError(null);
     setPincodePopupOpen(true);
   }, []);
 
   const closePincodePopup = useCallback(() => {
+    setPendingCartItems([]);
     setPincodePopupOpen(false);
     setLastDismissedAt(Date.now());
   }, []);
@@ -320,21 +346,30 @@ export function PincodeCartProvider({
           verifiedAt: new Date().toISOString(),
         };
         writeStorage(LOCATION_STORAGE_KEY, JSON.stringify(nextLocation));
+        if (pendingCartItems.length > 0) {
+          const nextCart = mergeCartItems(cart, pendingCartItems);
+          writeStorage(CART_STORAGE_KEY, JSON.stringify(nextCart));
+          const addedMsg =
+            pendingCartItems.length === 1
+              ? `Delivery available in ${areaName} (${cleaned})! "${pendingCartItems[0].productName}" added to your Selection.`
+              : `Delivery available in ${areaName} (${cleaned})! Items added to your Selection.`;
+          setPendingCartItems([]);
+          setVerifiedToast(addedMsg);
+        } else {
+          setVerifiedToast(
+            `Delivery available! Serving ${areaName} (${cleaned}) every morning.`
+          );
+        }
         setPincodeError(null);
         setPincodePopupOpen(false);
-        setVerifiedToast(
-          `Delivery available! Serving ${areaName} (${cleaned}) every morning.`
-        );
         return { serviceable: true, pincode: cleaned, areaName };
       }
 
       writeStorage(LOCATION_STORAGE_KEY, null);
-      setPincodeError(
-        `Delivery not provided to that location (${cleaned}).`
-      );
+      setPincodeError("Delivery not available to your location.");
       return { serviceable: false, pincode: cleaned };
     },
-    [store.pincodes]
+    [store.pincodes, pendingCartItems, cart]
   );
 
   const clearVerifiedLocation = useCallback(() => {
@@ -347,19 +382,18 @@ export function PincodeCartProvider({
   }, []);
 
   const addToCart = useCallback(
-    (item: Omit<CartItem, "key">) => {
-      const key = `${item.productId}__${item.packLabel}__${item.frequency}`;
-      const existing = cart.find((entry) => entry.key === key);
-      const nextCart = existing
-        ? cart.map((entry) =>
-            entry.key === key
-              ? { ...entry, quantity: entry.quantity + item.quantity }
-              : entry
-          )
-        : [...cart, { ...item, key }];
+    (item: Omit<CartItem, "key">): boolean => {
+      if (!verifiedLocation) {
+        setPendingCartItems([item]);
+        setPincodeError(null);
+        setPincodePopupOpen(true);
+        return false;
+      }
+      const nextCart = mergeCartItems(cart, [item]);
       writeStorage(CART_STORAGE_KEY, JSON.stringify(nextCart));
+      return true;
     },
-    [cart]
+    [cart, verifiedLocation]
   );
 
   const updateItemQuantity = useCallback(
@@ -435,23 +469,18 @@ export function PincodeCartProvider({
   );
 
   const reorderItems = useCallback(
-    (itemsToCopy: CartItem[]) => {
-      const nextCart = [...cart];
-      for (const item of itemsToCopy) {
-        const key = `${item.productId}__${item.packLabel}__${item.frequency}`;
-        const existingIdx = nextCart.findIndex((entry) => entry.key === key);
-        if (existingIdx >= 0) {
-          nextCart[existingIdx] = {
-            ...nextCart[existingIdx],
-            quantity: nextCart[existingIdx].quantity + item.quantity,
-          };
-        } else {
-          nextCart.push({ ...item, key });
-        }
+    (itemsToCopy: CartItem[]): boolean => {
+      if (!verifiedLocation) {
+        setPendingCartItems(itemsToCopy);
+        setPincodeError(null);
+        setPincodePopupOpen(true);
+        return false;
       }
+      const nextCart = mergeCartItems(cart, itemsToCopy);
       writeStorage(CART_STORAGE_KEY, JSON.stringify(nextCart));
+      return true;
     },
-    [cart]
+    [cart, verifiedLocation]
   );
 
   // Admin & Contact Store Mutations
@@ -547,6 +576,7 @@ export function PincodeCartProvider({
       store,
       verifiedLocation,
       isPincodePopupOpen,
+      hasPendingCartItem: pendingCartItems.length > 0,
       pincodeError,
       lastDismissedAt,
       verifiedToast,
@@ -582,6 +612,7 @@ export function PincodeCartProvider({
       store,
       verifiedLocation,
       isPincodePopupOpen,
+      pendingCartItems.length,
       pincodeError,
       lastDismissedAt,
       verifiedToast,

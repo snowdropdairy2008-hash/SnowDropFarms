@@ -153,6 +153,10 @@ export default function ContactPage() {
       setErrors("Please enter a valid 6-digit pincode.");
       return;
     }
+    if (!store.pincodes[cleanPin]) {
+      setErrors("Delivery not available to your location.");
+      return;
+    }
     if (cleanAddress.length < 5) {
       setErrors("Please enter your complete delivery address.");
       return;
@@ -436,11 +440,22 @@ export default function ContactPage() {
                   maxLength={6}
                   placeholder="e.g. 500033"
                   value={effectivePincode}
-                  onChange={(e) =>
-                    setPincode(e.target.value.replace(/\D/g, "").slice(0, 6))
-                  }
+                  onChange={(e) => {
+                    setPincode(e.target.value.replace(/\D/g, "").slice(0, 6));
+                    if (errors) setErrors("");
+                  }}
                   className="mt-1.5 min-h-[46px] w-full rounded-xl border border-stone-200 bg-background px-3.5 text-sm text-foreground focus:border-farm focus:bg-white focus:outline-none focus:ring-2 focus:ring-farm/15"
                 />
+                {effectivePincode.length === 6 &&
+                  (store.pincodes[effectivePincode] ? (
+                    <p className="mt-1 text-xs font-semibold text-farm">
+                      ✓ Serving {store.pincodes[effectivePincode]}
+                    </p>
+                  ) : (
+                    <p className="mt-1 text-xs font-semibold text-red-600">
+                      Delivery not available to your location.
+                    </p>
+                  ))}
               </div>
 
               <div className="sm:col-span-8">

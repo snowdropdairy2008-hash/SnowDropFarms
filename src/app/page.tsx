@@ -73,7 +73,7 @@ function HeroBannerCarousel({
     >
       <div className="overflow-hidden">
         <div
-          className="flex items-center transition-transform duration-700 ease-in-out"
+          className="flex items-start transition-transform duration-700 ease-in-out"
           style={{ transform: `translateX(-${safeIdx * 100}%)` }}
         >
           {banners.map((item) => (
@@ -144,7 +144,7 @@ function HeroBannerCarousel({
                   </div>
                 </div>
               ) : (
-                <div className="mx-auto w-full max-w-5xl overflow-hidden rounded-2xl border border-farm/15 bg-white shadow-xl shadow-farm/10 sm:rounded-3xl">
+                <div className="mx-auto w-full max-w-[780px] overflow-hidden rounded-2xl border border-farm/15 bg-white shadow-xl shadow-farm/10 sm:rounded-3xl">
                   {item.linkHref ? (
                     <Link href={item.linkHref} className="block">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -223,7 +223,7 @@ export default function HomePage() {
     <div className="pb-16">
       {/* 1. Home Hero Banner Carousel (Text & Image Banners Rotate Independently) */}
       <section className="bg-pasture-hero border-b border-farm/10">
-        <Reveal className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+        <Reveal className="mx-auto max-w-7xl px-4 py-4 sm:px-6 sm:py-6 lg:px-8">
           <HeroBannerCarousel
             banners={store.banners}
             verifiedLocation={verifiedLocation}

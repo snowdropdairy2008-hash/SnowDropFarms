@@ -175,7 +175,7 @@ export default function ContactPage() {
     });
 
     const formattedMessage = [
-      "*Contact & Product Inquiry - Snow Drop Farms*",
+      "*Contact & Product Inquiry - Hyderabad Delight*",
       "----------------------------------",
       `*Name:* ${cleanName}`,
       `*Mobile:* ${cleanPhone}`,
@@ -235,7 +235,7 @@ export default function ContactPage() {
         <Reveal className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-farm-soft px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-farm-dark">
             <MessageCircle className="h-3.5 w-3.5 text-farm" />
-            Contact Snow Drop Farms
+            Contact Hyderabad Delight
           </span>
           <h1 className="mt-3 font-serif text-3xl font-medium text-foreground sm:text-4xl">
             Visit Our Dairy Hub or{" "}
@@ -342,7 +342,7 @@ export default function ContactPage() {
             <div className="flex items-center justify-between border-b border-stone-100 px-5 py-3.5">
               <div className="flex items-center gap-2 text-sm font-bold text-foreground">
                 <MapPin className="h-4 w-4 text-farm" />
-                <span>Snow Drop Farms Hub Map (Gachibowli – 500032)</span>
+                <span>Hyderabad Delight Hub Map (Gachibowli – 500032)</span>
               </div>
               <span className="rounded-full bg-farm-soft px-2.5 py-0.5 text-[11px] font-semibold text-farm-dark">
                 Live Map
@@ -350,7 +350,7 @@ export default function ContactPage() {
             </div>
             <div className="h-[340px] w-full bg-cream sm:h-[400px]">
               <iframe
-                title="Snow Drop Farms Address Map"
+                title="Hyderabad Delight Address Map"
                 src={FARM_CONTACT_INFO.mapEmbedUrl}
                 className="h-full w-full border-0"
                 loading="lazy"

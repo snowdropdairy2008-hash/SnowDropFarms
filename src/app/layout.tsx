@@ -28,7 +28,7 @@ const playfair = Playfair_Display({
 });
 
 export const metadata: Metadata = {
-  title: "Snow Drop Farms | Fresh A2 Milk, Curd & Bilona Ghee",
+  title: "Hyderabad Delight | Fresh A2 Milk, Curd & Bilona Ghee",
   description:
     "Farm-fresh, hormone-free A2 cow milk, buffalo milk, pot-set curd, bilona ghee, and malai paneer delivered chilled every morning across Hyderabad.",
 };
@@ -45,7 +45,7 @@ export default function RootLayout({
     >
       <body className="min-h-full flex flex-col bg-background text-foreground text-[15px]">
         <PincodeCartProvider>
-          <Suspense fallback={<div className="h-14 border-b border-farm/10 bg-background sm:h-[68px]" />}>
+          <Suspense fallback={<div className="h-14 bg-[#efeee8] sm:h-[74px]" />}>
             <Navbar />
           </Suspense>
           <main className="flex-1">{children}</main>

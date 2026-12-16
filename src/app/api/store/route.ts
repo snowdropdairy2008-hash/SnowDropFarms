@@ -1,7 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
 import { promises as fs } from "fs";
 import path from "path";
-import { DEFAULT_STORE_DATA, DairyStoreData } from "@/data/dairyConfig";
+import {
+  DEFAULT_STORE_DATA,
+  DairyStoreData,
+  enrichProductsAboutMatter,
+} from "@/data/dairyConfig";
 
 const DATA_DIR = path.join(process.cwd(), "data");
 const STORE_FILE = path.join(DATA_DIR, "store.json");
@@ -18,7 +22,7 @@ async function readStoreFile(): Promise<DairyStoreData> {
       pincodes: parsed.pincodes ?? DEFAULT_STORE_DATA.pincodes,
       products:
         Array.isArray(parsed.products) && parsed.products.length > 0
-          ? parsed.products
+          ? enrichProductsAboutMatter(parsed.products)
           : DEFAULT_STORE_DATA.products,
       contactCount:
         typeof parsed.contactCount === "number" ? parsed.contactCount : 0,

@@ -325,7 +325,7 @@ function ProductEditorCard({
 
         <div className="sm:col-span-2">
           <label className="block text-[11px] font-bold uppercase text-slate-muted">
-            Description
+            Short Description
           </label>
           <textarea
             rows={2}
@@ -334,6 +334,21 @@ function ProductEditorCard({
               setDraft({ ...draft, description: e.target.value })
             }
             className="mt-1 w-full rounded-xl border border-stone-200 bg-background px-3 py-2 text-sm focus:border-farm focus:outline-none"
+          />
+        </div>
+
+        <div className="sm:col-span-2">
+          <label className="block text-[11px] font-bold uppercase text-slate-muted">
+            Product Matter / About Product (Shown on Our Products Page)
+          </label>
+          <textarea
+            rows={5}
+            placeholder="Write detailed paragraphs about this product (separate paragraphs with a blank line)..."
+            value={draft.aboutMatter ?? ""}
+            onChange={(e) =>
+              setDraft({ ...draft, aboutMatter: e.target.value })
+            }
+            className="mt-1 w-full rounded-xl border border-stone-200 bg-background px-3 py-2 text-sm leading-relaxed focus:border-farm focus:outline-none"
           />
         </div>
       </div>
@@ -447,7 +462,7 @@ function BannerEditorSection({
     const newTextBanner: HomeBannerItem = {
       id: `banner-text-${Date.now()}`,
       type: "text",
-      badgeText: "Snow Drop Farms • Pure Dairy",
+      badgeText: "Hyderabad Delight • Pure Dairy",
       headline: "Farm-Fresh Dairy,",
       highlightedHeadline: "Delivered Pure to Your Home",
       subtitle:
@@ -469,7 +484,7 @@ function BannerEditorSection({
         id: `banner-img-${Date.now()}-${idx}`,
         type: "image",
         imageUrl: url,
-        altText: "Snow Drop Farms Banner",
+        altText: "Hyderabad Delight Banner",
       }));
       setBannersDraft((prev) => [...prev, ...newSlides]);
     } catch {
@@ -485,7 +500,7 @@ function BannerEditorSection({
       id: `banner-img-${Date.now()}`,
       type: "image",
       imageUrl: trimmed,
-      altText: "Snow Drop Farms Banner",
+      altText: "Hyderabad Delight Banner",
     };
     setBannersDraft((prev) => [...prev, newSlide]);
     setImageUrlInput("");
@@ -557,7 +572,7 @@ function BannerEditorSection({
               <span>Add a Text Banner Slide</span>
             </div>
             <p className="mt-1 text-xs text-slate-muted">
-              Headline, subtext, CTA button, and the Snow Drop Farms crest.
+              Headline, subtext, CTA button, and the Hyderabad Delight crest.
             </p>
           </div>
           <button
@@ -865,6 +880,7 @@ export default function AdminPage() {
     useState<Exclude<ProductCategory, "All">>("Fresh Milk");
   const [newProdTagline, setNewProdTagline] = useState("");
   const [newProdDesc, setNewProdDesc] = useState("");
+  const [newProdAboutMatter, setNewProdAboutMatter] = useState("");
   const [newProdPackLabel, setNewProdPackLabel] = useState("500 ml");
   const [newProdPackPrice, setNewProdPackPrice] = useState(60);
   const [newProdImageUrl, setNewProdImageUrl] = useState<string | undefined>(
@@ -910,6 +926,7 @@ export default function AdminPage() {
       description:
         newProdDesc.trim() ||
         "Pure, unadulterated dairy delivered chilled from our farm.",
+      aboutMatter: newProdAboutMatter.trim() || undefined,
       highlights: ["100% Pure", "Chilled at 4°C", "Farm Direct"],
       imageUrl: newProdImageUrl?.trim() || undefined,
       illustrationType: CATEGORY_DEFAULT_ILLUSTRATION[newProdCategory],
@@ -923,6 +940,7 @@ export default function AdminPage() {
     setNewProdName("");
     setNewProdTagline("");
     setNewProdDesc("");
+    setNewProdAboutMatter("");
     setNewProdImageUrl(undefined);
     setShowAddProduct(false);
   };
@@ -1020,7 +1038,7 @@ export default function AdminPage() {
       {/* Minimal Admin Header: Heading + Top-Right "A" Logout Icon */}
       <div className="flex items-center justify-between gap-3 border-b border-farm/10 pb-4 sm:gap-4 sm:pb-5">
         <h1 className="font-serif text-2xl font-medium text-foreground sm:text-[2.15rem]">
-          Snow Drop Farms{" "}
+          Hyderabad Delight{" "}
           <span className="italic text-farm">Management</span>
         </h1>
 
@@ -1172,8 +1190,8 @@ export default function AdminPage() {
                 Users Contacted ({store.contactCount})
               </h2>
               <p className="text-xs text-slate-muted">
-                Every WhatsApp inquiry from the Contact Us form or Selection
-                page is recorded here.
+                Every WhatsApp inquiry from Quick Order, the Contact Us form, or
+                the Selection page is recorded here.
               </p>
             </div>
           </div>
@@ -1204,6 +1222,8 @@ export default function AdminPage() {
                         <span className="mt-0.5 block text-[11px] font-normal text-farm">
                           {entry.source === "contact-form"
                             ? "Contact Form"
+                            : entry.source === "quick-order"
+                            ? "Quick Order"
                             : "Basket Checkout"}
                         </span>
                       </td>
@@ -1325,6 +1345,13 @@ export default function AdminPage() {
                   value={newProdDesc}
                   onChange={(e) => setNewProdDesc(e.target.value)}
                   className="rounded-xl border border-stone-200 bg-white px-3 py-2 text-sm sm:col-span-6"
+                />
+                <textarea
+                  rows={4}
+                  placeholder="Detailed product matter for the Our Products page (separate paragraphs with a blank line)..."
+                  value={newProdAboutMatter}
+                  onChange={(e) => setNewProdAboutMatter(e.target.value)}
+                  className="rounded-xl border border-stone-200 bg-white px-3 py-2 text-sm leading-relaxed sm:col-span-6"
                 />
               </div>
               <button

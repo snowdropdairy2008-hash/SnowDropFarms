@@ -383,7 +383,7 @@ function ProductDetailContent() {
         <section className="mx-auto max-w-7xl px-4 pt-14 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between gap-4">
             <h2 className="font-serif text-2xl font-medium text-foreground">
-              More From <span className="italic text-farm">Snow Drop Farms</span>
+              More From <span className="italic text-farm">Hyderabad Delight</span>
             </h2>
             <Link
               href="/products"

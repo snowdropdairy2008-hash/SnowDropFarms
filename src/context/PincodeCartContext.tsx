@@ -17,6 +17,7 @@ import {
   DeliveryFrequency,
   HomeBannerItem,
   IllustrationType,
+  enrichProductsAboutMatter,
 } from "@/data/dairyConfig";
 
 export interface VerifiedLocation {
@@ -104,7 +105,7 @@ interface PincodeCartContextValue {
 const LOCATION_STORAGE_KEY = "hdd_verified_location_v2";
 const CART_STORAGE_KEY = "hdd_dairy_selection_v2";
 const ORDERS_STORAGE_KEY = "hdd_my_orders_v1";
-const STORE_STORAGE_KEY = "hdd_admin_store_v5";
+const STORE_STORAGE_KEY = "hdd_admin_store_v9";
 const STORAGE_CHANGE_EVENT = "hdd-local-storage-change";
 
 const emptySubscribe = () => () => {};
@@ -262,7 +263,7 @@ export function PincodeCartProvider({
         pincodes: parsed.pincodes ?? DEFAULT_STORE_DATA.pincodes,
         products:
           Array.isArray(parsed.products) && parsed.products.length > 0
-            ? parsed.products
+            ? enrichProductsAboutMatter(parsed.products)
             : DEFAULT_STORE_DATA.products,
         contactCount:
           typeof parsed.contactCount === "number" ? parsed.contactCount : 0,

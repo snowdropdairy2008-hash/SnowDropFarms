@@ -130,10 +130,10 @@ export default function SelectionPage() {
       return `${idx + 1}. ${item.productName} (${item.packLabel}) x ${item.quantity} — ${item.frequency} (₹${subtotal})`;
     });
 
-    const nextOrderNumber = `SDF-${1001 + orders.length}`;
+    const nextOrderNumber = `HDD-${1001 + orders.length}`;
 
     const formattedMessage = [
-      `*New Dairy Order (${nextOrderNumber}) - Snow Drop Farms*`,
+      `*New Dairy Order (${nextOrderNumber}) - Hyderabad Delight*`,
       "----------------------------------",
       `*Customer:* ${cleanName}`,
       `*Phone:* ${cleanPhone}`,

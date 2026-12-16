@@ -131,52 +131,13 @@ export const PRODUCTS: DairyProduct[] = [
       "Pure, wholesome, and naturally nourishing, Hyderabad Delight A2 Milk comes from carefully raised indigenous cows known for producing the highly valued A2 protein. Unlike regular milk, A2 milk is considered easier to digest and closer to the milk traditionally consumed in Indian households.\n\nOur milk is collected fresh every morning, handled with strict hygiene standards, and delivered directly to your doorstep to preserve its natural taste and nutrition. With no adulteration, no preservatives, and minimal processing, every bottle carries the richness and purity of farm-fresh dairy.\n\nNaturally creamy and full of essential nutrients, Hyderabad Delight A2 Milk is perfect for daily consumption, helping you and your family enjoy authentic dairy goodness just as nature intended.",
     highlights: ["100% A2 Protein", "Zero Preservatives", "4 AM Farm Milking"],
     badge: "Bestseller",
-    imageUrl: "/products/a2-desi-cow-milk.jpg",
+    imageUrl: "/products/Hyderabad Delight Dairy Trio.png",
     illustrationType: "a2-milk",
     nutritionNote: "Fat: 4.2%–4.5% | Protein: 3.4g / 100ml | Rich in A2 Beta-Casein",
     shelfLife: "Best consumed within 24–36 hours refrigerated at 4°C",
     packSizes: [
       { label: "500 ml", price: 48 },
       { label: "1 L", price: 92 },
-    ],
-  },
-  {
-    id: "farm-fresh-buffalo-milk",
-    name: "Farm Fresh Buffalo Milk",
-    category: "Fresh Milk",
-    tagline: "Rich & creamy 6.5%+ fat • Ideal for thick curd & tea",
-    description:
-      "Naturally thick, sweet, and full-bodied Murrah buffalo milk with dense malai layer and zero synthetic thickeners.",
-    aboutMatter:
-      "Rich, creamy, and naturally satisfying, Hyderabad Delight Buffalo Milk is sourced directly from healthy Murrah buffaloes nourished on fresh green fodder and balanced farm feed. Known for its high natural butterfat and dense malai layer, it brings authentic richness to your everyday tea, coffee, desserts, and homemade curd.\n\nCollected at dawn and immediately flash-chilled to 4°C without synthetic thickeners or milk powder, every glass-bottled batch preserves its natural sweetness, calcium, and protein for your entire family.",
-    highlights: ["High Natural Cream", "Thick Malai", "Lab Tested Daily"],
-    badge: "Thick Cream",
-    imageUrl: "/products/farm-fresh-buffalo-milk.jpg",
-    illustrationType: "buffalo-milk",
-    nutritionNote: "Fat: 6.5%+ | Protein: 4.1g / 100ml | High Calcium & Cream",
-    shelfLife: "Best consumed within 24–36 hours refrigerated at 4°C",
-    packSizes: [
-      { label: "500 ml", price: 44 },
-      { label: "1 L", price: 84 },
-    ],
-  },
-  {
-    id: "standardized-toned-milk",
-    name: "Standardized Toned Milk",
-    category: "Fresh Milk",
-    tagline: "Light, balanced daily nutrition • 3.0% fat",
-    description:
-      "Gentle, light-on-the-stomach fresh farm milk balanced for everyday fitness, coffee, smoothies, and growing kids.",
-    aboutMatter:
-      "Light, balanced, and easy to digest, Hyderabad Delight Standardized Toned Milk is crafted from pure farm-fresh milk with a gentle 3.0% fat profile. Ideal for fitness-conscious routines, morning smoothies, and growing children, it delivers reliable daily protein and calcium without heaviness.\n\nJust like all our dairy, it is completely free from antibiotics, preservatives, and artificial additives — chilled to 4°C and delivered fresh every morning.",
-    highlights: ["Light & Digestible", "High Calcium", "Antibiotic-Free"],
-    imageUrl: "/products/standardized-toned-milk.jpg",
-    illustrationType: "toned-milk",
-    nutritionNote: "Fat: 3.0% | SNF: 8.5% | Low Calorie Daily Protein",
-    shelfLife: "Best consumed within 36 hours refrigerated at 4°C",
-    packSizes: [
-      { label: "500 ml", price: 36 },
-      { label: "1 L", price: 68 },
     ],
   },
   {
@@ -190,32 +151,13 @@ export const PRODUCTS: DairyProduct[] = [
       "Thick, smooth, and naturally set, Hyderabad Delight Fresh Curd is made from pure farm milk using traditional culturing methods. Prepared daily to ensure freshness, our curd delivers the authentic homemade taste that has been part of Indian kitchens for generations.\n\nRich in probiotics, calcium, and natural goodness, it supports digestion and adds comforting richness to every meal without artificial setting agents or milk powder.",
     highlights: ["Live Probiotics", "Zero Milk Powder", "Naturally Sweet"],
     badge: "Family Favorite",
-    imageUrl: "/products/pot-set-farm-curd.jpg",
+    imageUrl: "/products/Hyderabad Delight Family Fresh A2 Curd.png",
     illustrationType: "clay-curd",
     nutritionNote: "Active Lactobacillus cultures | Zero added thickeners or starch",
     shelfLife: "Fresh for 3 days refrigerated at 4°C",
     packSizes: [
       { label: "500 g", price: 55 },
       { label: "1 kg", price: 105 },
-    ],
-  },
-  {
-    id: "spiced-farm-buttermilk",
-    name: "Spiced Farm Buttermilk / Majjiga",
-    category: "Curd & Buttermilk",
-    tagline: "Churned fresh with ginger, curry leaves & jeera",
-    description:
-      "Cooling traditional Andhra-Telangana style majjiga hand-churned from morning curd and tempered with crushed herbs.",
-    aboutMatter:
-      "Refreshing, light, and full of natural probiotics, Hyderabad Delight Spiced Farm Buttermilk (Majjiga) is hand-churned from freshly set morning curd and delicately tempered with roasted jeera, fresh ginger, and aromatic curry leaves.\n\nCrafted without artificial flavors or preservatives, it is the ideal hydrating companion for warm Hyderabad afternoons and wholesome family meals.",
-    highlights: ["Hand-Churned", "Fresh Curry Leaves", "Cooling & Hydrating"],
-    imageUrl: "/products/spiced-farm-buttermilk.jpg",
-    illustrationType: "buttermilk",
-    nutritionNote: "Natural electrolytes & probiotics | Roasted jeera & ginger",
-    shelfLife: "Best consumed chilled within 48 hours",
-    packSizes: [
-      { label: "500 ml", price: 40 },
-      { label: "1 L", price: 75 },
     ],
   },
   {
@@ -229,7 +171,7 @@ export const PRODUCTS: DairyProduct[] = [
       "Crafted in small batches using the age-old Bilona method, Hyderabad Delight Traditional A2 Cow Ghee begins with pure A2 milk set into curd and gently churned in a wooden mathani to separate fresh makkhan.\n\nSlowly simmered over a low flame until rich golden danedar granules and a nutty aroma emerge, every jar captures pure nutrition rich in fat-soluble vitamins and authentic traditional taste.",
     highlights: ["Curd-Churned Bilona", "Rich in Omega-3", "Small Batch"],
     badge: "Artisanal",
-    imageUrl: "/products/bilona-a2-cow-ghee.jpg",
+    imageUrl: "/products/Traditional Cow Ghee Jar Advertisement.png",
     illustrationType: "bilona-ghee",
     nutritionNote: "99.7% Pure Milk Fat | Rich in Vitamins A, D, E, K & CLA",
     shelfLife: "9 months at room temperature away from direct sunlight",
@@ -241,18 +183,18 @@ export const PRODUCTS: DairyProduct[] = [
   },
   {
     id: "pure-white-makkhan",
-    name: "Pure White Makkhan / Farm Butter",
+    name: "Traditional Bilona A2 Buffalo Ghee",
     category: "Ghee & Butter",
-    tagline: "Unsalted, whipped fresh from cultured cream",
+    tagline: "Curd-churned in wooden mathani • Danedar aroma",
     description:
-      "Cloud-soft, snow-white cultured butter churned every dawn with zero added salt, palm oil, or yellow coloring.",
+      "Creamy, aromatic traditional Bilona A2 buffalo ghee prepared in small batches from cultured Murrah buffalo milk.",
     aboutMatter:
-      "Whipped fresh from cultured cream at dawn, Hyderabad Delight Pure White Makkhan delivers the nostalgic, melt-in-the-mouth taste of traditional homemade butter. Prepared with 100% pure dairy cream and zero added salt, palm oil, or artificial coloring, it pairs wonderfully with hot parathas, rotis, and wholesome breakfast dishes.",
-    highlights: ["100% Unsalted", "No Artificial Color", "Freshly Churned"],
-    imageUrl: "/products/pure-white-makkhan.jpg",
+      "Creamy, aromatic, and deeply nourishing, Hyderabad Delight Traditional Bilona A2 Buffalo Ghee is prepared in small batches from pure Murrah buffalo milk cultured into curd and hand-churned in a wooden mathani.\n\nSlow-simmered over a gentle flame to preserve its natural rich texture, calcium-supporting nutrition, and authentic homemade aroma, every jar is completely free from preservatives, artificial flavors, or adulterants.",
+    highlights: ["Curd-Churned Bilona", "No Artificial Color", "Small Batch"],
+    imageUrl: "/products/Traditional Buffalo Ghee Dairy Product.png",
     illustrationType: "white-butter",
-    nutritionNote: "82% Cultured Butterfat | Zero salt or vegetable oils",
-    shelfLife: "7 days refrigerated at 4°C",
+    nutritionNote: "99.7% Pure Milk Fat | Rich in Vitamins A, D, E, K",
+    shelfLife: "9 months at room temperature away from direct sunlight",
     packSizes: [
       { label: "250 g", price: 195 },
       { label: "500 g", price: 375 },

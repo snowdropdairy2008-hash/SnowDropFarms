@@ -3,7 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Leaf, MapPin, Phone } from "lucide-react";
+import { Clock, Leaf, Mail, MapPin, Phone } from "lucide-react";
 import { FARM_CONTACT_INFO, WHATSAPP_NUMBER } from "@/data/dairyConfig";
 import { Reveal } from "./Reveal";
 
@@ -99,21 +99,53 @@ export function Footer() {
               <li className="flex items-start gap-2.5">
                 <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#4ea649]" />
                 <div className="leading-relaxed">
-                  <p className="font-semibold text-white">Hyderabad Support</p>
-                  <p className="mt-0.5">
+                  <p className="text-[11px] font-semibold uppercase tracking-wider text-white/60">
+                    Farm Distribution Hub
+                  </p>
+                  <p className="mt-0.5 text-white/90">
                     {FARM_CONTACT_INFO.addressLine1},<br />
                     {FARM_CONTACT_INFO.addressLine2}
                   </p>
                 </div>
               </li>
-              <li className="flex items-center gap-2.5">
-                <Phone className="h-3.5 w-3.5 shrink-0 text-[#4ea649]" />
-                <a
-                  href={`tel:+${WHATSAPP_NUMBER}`}
-                  className="font-semibold text-white transition hover:text-[#6fd169]"
-                >
-                  {FARM_CONTACT_INFO.phoneDisplay}
-                </a>
+              <li className="flex items-start gap-2.5">
+                <Phone className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#4ea649]" />
+                <div>
+                  <p className="text-[11px] font-semibold uppercase tracking-wider text-white/60">
+                    Phone &amp; WhatsApp
+                  </p>
+                  <a
+                    href={`tel:+${WHATSAPP_NUMBER}`}
+                    className="mt-0.5 inline-block font-semibold text-white transition hover:text-[#6fd169]"
+                  >
+                    {FARM_CONTACT_INFO.phoneDisplay}
+                  </a>
+                </div>
+              </li>
+              <li className="flex items-start gap-2.5">
+                <Mail className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#4ea649]" />
+                <div>
+                  <p className="text-[11px] font-semibold uppercase tracking-wider text-white/60">
+                    Email Support
+                  </p>
+                  <a
+                    href={`mailto:${FARM_CONTACT_INFO.email}`}
+                    className="mt-0.5 inline-block text-white/90 transition hover:text-[#6fd169]"
+                  >
+                    {FARM_CONTACT_INFO.email}
+                  </a>
+                </div>
+              </li>
+              <li className="flex items-start gap-2.5">
+                <Clock className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#4ea649]" />
+                <div>
+                  <p className="text-[11px] font-semibold uppercase tracking-wider text-white/60">
+                    Support Hours
+                  </p>
+                  <p className="mt-0.5 text-white/90">
+                    {FARM_CONTACT_INFO.supportHours}
+                  </p>
+                </div>
               </li>
             </ul>
 

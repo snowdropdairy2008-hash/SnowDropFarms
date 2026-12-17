@@ -22,6 +22,7 @@ import {
 } from "@/data/dairyConfig";
 import { usePincodeCart } from "@/context/PincodeCartContext";
 import { ProductIllustration } from "@/components/ProductIllustration";
+import { DeliverablePincodesList } from "@/components/DeliverablePincodesList";
 
 export interface SignatureHighlightItem {
   id: string;
@@ -317,6 +318,15 @@ function SignatureOrderModalBody({
                 <span>{pincodeError}</span>
               </div>
             )}
+
+            <DeliverablePincodesList
+              pincodes={store.pincodes}
+              selectedPincode={pincodeInput}
+              onSelectPincode={(pin) => {
+                setPincodeInput(pin);
+                if (pincodeError) setPincodeError("");
+              }}
+            />
 
             <button
               type="submit"

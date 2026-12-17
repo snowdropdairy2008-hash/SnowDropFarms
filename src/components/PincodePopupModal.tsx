@@ -9,13 +9,16 @@ import {
   X,
 } from "lucide-react";
 import { usePincodeCart } from "@/context/PincodeCartContext";
+import { DeliverablePincodesList } from "@/components/DeliverablePincodesList";
 
 function PincodePopupDialogBody({
+  pincodes,
   pincodeError,
   hasPendingCartItem,
   onVerify,
   onClose,
 }: {
+  pincodes: Record<string, string>;
   pincodeError: string | null;
   hasPendingCartItem: boolean;
   onVerify: (pin: string) => void;
@@ -105,6 +108,15 @@ function PincodePopupDialogBody({
             </div>
           )}
 
+          <DeliverablePincodesList
+            pincodes={pincodes}
+            selectedPincode={pincodeInput}
+            onSelectPincode={(pin) => {
+              setPincodeInput(pin);
+              if (localError) setLocalError("");
+            }}
+          />
+
           <button
             type="submit"
             className="inline-flex min-h-[50px] w-full items-center justify-center gap-2 rounded-2xl bg-farm px-5 py-3 text-sm font-semibold text-white shadow-md shadow-farm/20 transition hover:bg-farm-dark"
@@ -122,6 +134,7 @@ function PincodePopupDialogBody({
 
 export function PincodePopupModal() {
   const {
+    store,
     isPincodePopupOpen,
     hasPendingCartItem,
     pincodeError,
@@ -142,6 +155,7 @@ export function PincodePopupModal() {
     <>
       {isPincodePopupOpen && (
         <PincodePopupDialogBody
+          pincodes={store.pincodes}
           pincodeError={pincodeError}
           hasPendingCartItem={hasPendingCartItem}
           onVerify={verifyPincode}

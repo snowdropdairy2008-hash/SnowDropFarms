@@ -44,7 +44,7 @@ export function Navbar() {
 
   return (
     <header
-      className={`sticky top-0 z-30 bg-[linear-gradient(90deg,#eae9e3_0%,#f4f3ed_50%,#eae9e3_100%)] ${
+      className={`sticky top-0 z-30 bg-white ${
         isHome ? "" : "border-b border-farm/10"
       }`}
     >

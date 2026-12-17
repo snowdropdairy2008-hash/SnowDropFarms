@@ -45,7 +45,7 @@ export default function RootLayout({
     >
       <body className="min-h-full flex flex-col bg-background text-foreground text-[15px]">
         <PincodeCartProvider>
-          <Suspense fallback={<div className="h-14 bg-[#efeee8] sm:h-[74px]" />}>
+          <Suspense fallback={<div className="h-14 bg-white sm:h-[74px]" />}>
             <Navbar />
           </Suspense>
           <main className="flex-1">{children}</main>

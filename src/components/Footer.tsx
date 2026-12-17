@@ -3,7 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Leaf, Mail, MapPin, Phone } from "lucide-react";
+import { Leaf, MapPin, Phone } from "lucide-react";
 import { FARM_CONTACT_INFO, WHATSAPP_NUMBER } from "@/data/dairyConfig";
 import { Reveal } from "./Reveal";
 
@@ -113,15 +113,6 @@ export function Footer() {
                   className="font-semibold text-white transition hover:text-[#6fd169]"
                 >
                   {FARM_CONTACT_INFO.phoneDisplay}
-                </a>
-              </li>
-              <li className="flex items-center gap-2.5">
-                <Mail className="h-3.5 w-3.5 shrink-0 text-[#4ea649]" />
-                <a
-                  href={`mailto:${FARM_CONTACT_INFO.email}`}
-                  className="transition hover:text-white"
-                >
-                  {FARM_CONTACT_INFO.email}
                 </a>
               </li>
             </ul>

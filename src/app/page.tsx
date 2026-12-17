@@ -87,22 +87,15 @@ function HeroBannerCarousel({
         handleSwipeEnd(e.clientX);
       }}
     >
-      {/* Torn-paper edge seamlessly extending the cream header onto the top of the banner */}
+      {/* Torn-paper edge seamlessly extending the white header onto the top of the banner */}
       <svg
         aria-hidden="true"
         viewBox="0 0 1004 28"
         preserveAspectRatio="none"
         className="pointer-events-none absolute inset-x-0 -top-px z-10 h-4 w-full sm:h-6"
       >
-        <defs>
-          <linearGradient id="navbar-torn-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="#eae9e3" />
-            <stop offset="50%" stopColor="#f4f3ed" />
-            <stop offset="100%" stopColor="#eae9e3" />
-          </linearGradient>
-        </defs>
         <path
-          fill="url(#navbar-torn-gradient)"
+          fill="#ffffff"
           d="M0 0 H1004 V8.8 L1000 8.8 L992 12.0 L984 15.2 L976 13.6 L968 13.6 L960 13.6 L952 15.2 L944 15.2 L936 12.0 L928 12.0 L920 15.2 L912 15.2 L904 15.2 L896 20.0 L888 20.0 L880 18.4 L872 18.4 L864 21.6 L856 21.6 L848 20.0 L840 21.6 L832 21.6 L824 20.0 L816 21.6 L808 18.4 L800 18.4 L792 20.0 L784 20.0 L776 20.0 L768 16.8 L760 18.4 L752 16.8 L744 16.8 L736 18.4 L728 20.0 L720 20.0 L712 18.4 L704 16.8 L696 16.8 L688 16.8 L680 13.6 L672 15.2 L664 10.4 L656 10.4 L648 12.0 L640 13.6 L632 13.6 L624 12.0 L616 15.2 L608 20.0 L600 20.0 L592 18.4 L584 18.4 L576 18.4 L568 18.4 L560 15.2 L552 18.4 L544 15.2 L536 18.4 L528 18.4 L520 16.8 L512 15.2 L504 18.4 L496 15.2 L488 15.2 L480 15.2 L472 13.6 L464 13.6 L456 12.0 L448 13.6 L440 15.2 L432 13.6 L424 13.6 L416 13.6 L408 12.0 L400 13.6 L392 10.4 L384 5.6 L376 8.8 L368 4.0 L360 5.6 L352 4.0 L344 4.0 L336 4.0 L328 5.6 L320 5.6 L312 10.4 L304 10.4 L296 8.8 L288 8.8 L280 10.4 L272 7.2 L264 5.6 L256 10.4 L248 13.6 L240 12.0 L232 10.4 L224 8.8 L216 10.4 L208 4.0 L200 5.6 L192 12.0 L184 12.0 L176 12.0 L168 18.4 L160 16.8 L152 16.8 L144 20.0 L136 21.6 L128 21.6 L120 20.0 L112 16.8 L104 15.2 L96 18.4 L88 21.6 L80 21.6 L72 20.0 L64 20.0 L56 18.4 L48 15.2 L40 12.0 L32 13.6 L24 13.6 L16 13.6 L8 13.6 L0 12.0 Z"
         />
       </svg>
